@@ -5,21 +5,25 @@
     <link>https://blog.swapp.solutions/</link>
     <description><![CDATA[Latest posts from Swapp Tech Blog]]></description>
     <atom:link href="https://blog.swapp.solutions/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 05 Aug 2026 13:05:28 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 05 Aug 2026 15:02:28 GMT</lastBuildDate>
     
     <item>
-      <title><![CDATA[Top Recommended Tech Products & Accessories (2026)]]></title>
-      <link>https://blog.swapp.solutions/top-recommended-tech-products.html</link>
-      <guid isPermaLink="true">https://blog.swapp.solutions/top-recommended-tech-products.html</guid>
-      <pubDate>Wed, 05 Aug 2026 13:05:28 GMT</pubDate>
-      <description><![CDATA[Discover our top handpicked tech accessories and products with exclusive affiliate deals.]]></description>
+      <title><![CDATA[How I Finally Automated My Ghost-to-Static Blog Workflow (After 5 Years of Trying)]]></title>
+      <link>https://blog.swapp.solutions/how-i-finally-automated-my-ghost-to-static-blog-workflow-after-5-years-of-trying.html</link>
+      <guid isPermaLink="true">https://blog.swapp.solutions/how-i-finally-automated-my-ghost-to-static-blog-workflow-after-5-years-of-trying.html</guid>
+      <pubDate>Tue, 04 Aug 2026 23:39:06 GMT</pubDate>
+      <description><![CDATA[Blogging in the modern web era presents a classic developer dilemma: Do you pay $9-$25+ per month to host a dynamic CMS like Ghost, or do you sacrifice the world-class Ghost writing experience for a pure static site generator like Jekyll, Hugo, or Astro?
+
+For a long time, the answer was a compromise. But today, we are officially open-sourcing StaticGhost—a desktop suite designed to run Ghost locally via Docker and export your posts to 100% free, SEO-optimized static HTML pages.
+
+Here is the stor]]></description>
     </item>
     <item>
-      <title><![CDATA[Exclusive Member Vault: Insider Product Strategy]]></title>
-      <link>https://blog.swapp.solutions/insider-product-strategy.html</link>
-      <guid isPermaLink="true">https://blog.swapp.solutions/insider-product-strategy.html</guid>
-      <pubDate>Wed, 05 Aug 2026 13:05:28 GMT</pubDate>
-      <description><![CDATA[Confidential strategy post protected with AES encryption password.]]></description>
+      <title><![CDATA[Coming soon]]></title>
+      <link>https://blog.swapp.solutions/coming-soon.html</link>
+      <guid isPermaLink="true">https://blog.swapp.solutions/coming-soon.html</guid>
+      <pubDate>Tue, 04 Aug 2026 17:41:23 GMT</pubDate>
+      <description><![CDATA[This is Swapp Tech Blog, a brand new site by Ola Bamisaiye that's just getting started. Things will be up and running here shortly, but you can subscribe in the meantime if you'd like to stay up to date and receive emails when new content is published!]]></description>
     </item>
   </channel>
 </rss>

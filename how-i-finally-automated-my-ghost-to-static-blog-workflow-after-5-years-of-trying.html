@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html  lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <link rel="shortcut icon" href="assets/images/swapp-tech-llc-logo-2-96x105.png" type="image/x-icon">
+  <meta name="description" content="">
+  
+  
+  <title>How I Finally Automated My Ghost-to-Static Blog Workflow (After 5 Years of Trying)</title>
+  
+  <meta name="description" content="Blogging in the modern web era presents a classic developer dilemma: Do you pay $9-$25+ per month to host a dynamic CMS like Ghost, or do you sacrifice the world-class Ghost writing experience for a pure static site generator like Jekyll, Hugo, or Astro?
+
+For a long time, the answer was a compromise. But today, we are officially open-sourcing StaticGhost—a desktop suite designed to run Ghost locally via Docker and export your posts to 100% free, SEO-optimized static HTML pages.
+
+Here is the stor">
+  <meta property="og:title" content="How I Finally Automated My Ghost-to-Static Blog Workflow (After 5 Years of Trying)">
+  <meta property="og:description" content="Blogging in the modern web era presents a classic developer dilemma: Do you pay $9-$25+ per month to host a dynamic CMS like Ghost, or do you sacrifice the world-class Ghost writing experience for a pure static site generator like Jekyll, Hugo, or Astro?
+
+For a long time, the answer was a compromise. But today, we are officially open-sourcing StaticGhost—a desktop suite designed to run Ghost locally via Docker and export your posts to 100% free, SEO-optimized static HTML pages.
+
+Here is the stor">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://blog.swapp.solutions/how-i-finally-automated-my-ghost-to-static-blog-workflow-after-5-years-of-trying.html">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "sample-token"}'></script>
+
+  <link rel="stylesheet" href="assets/web/assets/mobirise-icons2/mobirise2.css">
+  <link rel="stylesheet" href="assets/web/assets/mobirise-icons/mobirise-icons.css">
+  <link rel="stylesheet" href="assets/FontAwesome/css/font-awesome.css">
+  <link rel="stylesheet" href="assets/linecons/style.css">
+  <link rel="stylesheet" href="assets/tether/tether.min.css">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/web/assets/gdpr-plugin/gdpr-styles.css">
+  <link rel="stylesheet" href="assets/popup-overlay-plugin/style.css">
+  <link rel="stylesheet" href="assets/dropdown/css/style.css">
+  <link rel="stylesheet" href="assets/socicon/css/styles.css">
+  <link rel="preload" href="https://fonts.googleapis.com/css?family=Barlow:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Barlow:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap"></noscript>
+  <link rel="preload" as="style" href="assets/mobirise/css/mbr-additional.css?v=jtFBoa"><link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=jtFBoa" type="text/css">
+
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="assets/images/safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="msapplication-TileImage" content="/mstile-144x144.png">
+<meta name="theme-color" content="#f4f4f4">
+<!-- Start of Async Drift Code -->
+    <script>
+        "use strict";
+
+        !function() {
+        var t = window.driftt = window.drift = window.driftt || [];
+        if (!t.init) {
+            if (t.invoked) return void (window.console && console.error && console.error("Drift snippet included twice."));
+            t.invoked = !0, t.methods = [ "identify", "config", "track", "reset", "debug", "show", "ping", "page", "hide", "off", "on" ], 
+            t.factory = function(e) {
+            return function() {
+                var n = Array.prototype.slice.call(arguments);
+                return n.unshift(e), t.push(n), t;
+            };
+            }, t.methods.forEach(function(e) {
+            t[e] = t.factory(e);
+            }), t.load = function(t) {
+            var e = 3e5, n = Math.ceil(new Date() / e) * e, o = document.createElement("script");
+            o.type = "text/javascript", o.async = !0, o.crossorigin = "anonymous", o.src = "https://js.driftt.com/include/" + n + "/" + t + ".js";
+            var i = document.getElementsByTagName("script")[0];
+            i.parentNode.insertBefore(o, i);
+            };
+        }
+        }();
+        drift.SNIPPET_VERSION = '0.3.1';
+        drift.load('iapu74twhe4e');
+    </script>
+<!-- End of Async Drift Code -->
+<script src="https://kit.fontawesome.com/b8beb7e326.js" crossorigin="anonymous"></script>
+<!-- GHOST_META_TAGS -->
+</head>
+<body>
+  
+  <section class="menu cid-rwG64JC5c0" once="menu" id="menu01-0">
+
+    
+
+    <nav class="navbar navbar-expand beta-menu navbar-dropdown align-items-center navbar-fixed-top navbar-toggleable-sm bg-color transparent">
+        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+        <div class="menu-logo">
+            <div class="navbar-brand">
+                <span class="navbar-logo">
+                    <a href="#">
+                        <img src="assets/images/swapp-tech-llc-logo-2-96x105.png" alt="" style="height: 3rem;">
+                    </a>
+                </span>
+                <span class="mbr-regular navbar-caption-wrap"><a class="navbar-caption text-black text-primary display-5" href="index.html">Swapp Technologies LLC</a></span>
+            </div>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav nav-dropdown" data-app-modern-menu="true"><li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="Case Studies.html" aria-expanded="false">Case Studies</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link link text-black text-primary display-4" href="http://swapp.solutions/blog">News</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="FAQs.html">FAQs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="Services.html">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="index.html#form001-2l">Contact&nbsp; Us</a>
+                </li></ul>
+            <div class="navbar-buttons mbr-section-btn"><a class="btn btn-sm btn-black display-4" href="https://swapptech-client-portal.hbportal.co/app/">Access <br>Client Portal</a></div>
+        </div>
+    </nav>
+</section>
+
+<section class="header1 cid-seFmIiZnyo mbr-parallax-background" id="header003-1">
+    
+    <div class="mbr-overlay" style="opacity: 0.8; background-color: rgb(51, 51, 51);">
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="content-wrapper align-left">
+                    
+                    <h1 class="mbr-section-title mbr-white mbr-semibold pb-4 mbr-fonts-style display-1">Swapp Tech Blog</h1>
+                    <h4 class="mbr-section-subtitle mbr-regular mbr-white pb-2 mbr-fonts-style display-4"><strong>ARTICLE</strong>&nbsp;/ Swapp Tech Blog</h4>
+                </div>
+                <div class="mbr-section-btn pt-3 align-center"><a class="btn btn-lg btn-white display-4" href="page1.html#content005-y">Continue Below</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="header1 cid-sgbh5fLddw" id="content005-y">
+    
+    <div class="container">
+        <div class="row">
+            <h4 class="mbr-section-subtitle mbr-regular pb-2 mbr-fonts-style display-4"><strong>ARTICLE </strong>/ Swapp Tech Blog</h4>
+            <div class="col-lg-12">
+                <div class="content-wrapper align-left">
+                    <h3 class="mbr-section-subtitle mbr-regular pb-2 mbr-fonts-style display-5"><strong>Continued:&nbsp;</strong>Swapp Tech Blog</h3>
+                    
+                </div>
+            </div>
+            <div class="col-lg-12">
+                
+        <article class="post-card">
+          
+        <div class="post-header">
+          <span class="affiliate-badge">📢 Sponsored / Affiliate Disclosure Included</span>
+          <h1>How I Finally Automated My Ghost-to-Static Blog Workflow (After 5 Years of Trying)</h1>
+          <div class="post-meta">
+            <span>By Ola Bamisaiye</span> • 
+            <span>8/4/2026</span> • 
+            <span>⏱️ 4 min read</span>
+          </div>
+        </div>
+      
+          <div class="post-body">
+            <p>Blogging in the modern web era presents a classic developer dilemma: Do you pay&nbsp;$<strong>9-$25+ per month</strong>&nbsp;to host a dynamic CMS like Ghost, or do you sacrifice the world-class Ghost writing experience for a pure static site generator like Jekyll, Hugo, or Astro?</p><p>For a long time, the answer was a compromise. But today, we are officially open-sourcing&nbsp;<strong>StaticGhost</strong>—a desktop suite designed to run Ghost locally via Docker and export your posts to 100% free, SEO-optimized static HTML pages.</p><p>Here is the story of how this project came to be, the manual pain that drove it, and why we’re sharing it with the community.</p><hr><h2 id="the-backstory-january-2021-and-the-pain-of-the-manual-loop">The Backstory: January 2021 and the Pain of the Manual Loop</h2><p>The idea for this workflow didn't start yesterday. In fact, I first sat down to solve this problem back in&nbsp;<strong>January 2021</strong>.</p><p>I loved Ghost's editor, but I absolutely hated the idea of paying monthly database hosting fees for a site that gets read-heavy but write-light traffic due to having the idea and wanting to work on it. I wanted my blog to live as a subfolder on our main site (<code>swapp.solutions/blog</code>) hosted entirely on free static infrastructure like the rest of my business website.</p><p>I set up a local version of Ghost, wrote some scraper scripts, and successfully generated static HTML. The problem?&nbsp;<strong>The maintenance overhead was brutal.</strong></p><p>Every time I wanted to publish a new post, I had to:</p><ol><li>Fire up a local environment manually.</li><li>Run command-line utilities to scrape the site.</li><li>Manually search and replace dynamic links to point to relative static paths.</li><li>Manually update asset paths, RSS feeds, and sitemaps.</li><li>Upload the files and push them to Git.</li></ol><p>It was so time-consuming that I ended up staying content with doing the conversion manually after playing around with Hugo and Jekyll as well. Since the loop was such a chore, I rarely published new content, and I never even pointed our main site's&nbsp;<code>/blog</code>&nbsp;subfolder to the repository. The project sat dormant, a classic "good idea" shelved due to friction.</p><hr><h2 id="fast-forward-to-today-automation-wins">Fast Forward to Today: Automation Wins</h2><p>After years of manual conversions, I decided enough was enough. If the workflow has friction, you won't write. The only way to save the setup was to build a tool that reduced the static conversion to a single click.</p><p>That tool is&nbsp;<strong>StaticGhost</strong>.</p><p>Instead of complex scripts and terminal-juggling, StaticGhost packages the entire local-to-static lifecycle into a desktop application built with Electron, Node.js, and Docker.</p><pre><code>Local Ghost (Docker) ➔ 1-Click Export ➔ StaticGhost Compiler ➔ Ingestion &amp; SEO ➔ GitHub Pages (Free CDN)</code></pre><hr><h2 id="why-staticghost-is-different">Why StaticGhost is Different</h2><p>StaticGhost isn't just a scraper; it's a build-time compiler that adapts local CMS content by adapting it to style of your choice. Here are the core features we built to make the blog production-ready:</p><h3 id="1-custom-design-ingestion">1. Custom Design Ingestion</h3><p>You don't have to build or buy a custom Ghost theme. You can upload your main site's&nbsp;<code>layout.html</code>&nbsp;directly into the app. During export, StaticGhost wraps your Ghost posts in your main site's header, footer, CSS, and navigation automatically.</p><h3 id="2-google-compliant-affiliate-tagging">2. Google-Compliant Affiliate Tagging</h3><p>If you write sponsored reviews or use affiliate links (<code>amazon.com</code>,&nbsp;<code>bestbuy.com</code>), manually tagging them with&nbsp;<code>rel="sponsored nofollow noopener"</code>&nbsp;is tedious. <strong>StaticGhost </strong>accepts a list of your affiliate domains and automatically processes all links at export time, protecting your Google search rank.</p><h3 id="3-build-time-aes-256-encryption">3. Build-Time AES-256 Encryption</h3><p>Ghost has password-protected posts, but standard static scrapers either leak the content or break the password gates. <strong>StaticGhost </strong>encrypts your private posts at compile time. Unencrypted text is never committed to GitHub; visitors decrypt posts directly in their browsers using a secure password prompt which you send in whichever manner you choose.</p><h3 id="4-zero-server-full-text-search">4. Zero-Server Full-Text Search</h3><p>Using Pagefind, <strong>StaticGhost </strong>builds an instant, client-side search index (<code>/search/search-index.js</code>) during the export process. Readers get lightning-fast searching without you hosting an Elasticsearch or Algolia instance.</p><hr><h2 id="sharing-it-with-the-community">Sharing it with the Community</h2><p>We built <strong>StaticGhost </strong>because the manual static conversion process was a bottleneck that stood in the way of consistent writing. Now that it's working flawlessly for us, we want other developers, freelancers, and small agencies to benefit from it.</p><p>By running your CMS locally on your machine and deploying static HTML to services like&nbsp;<strong>GitHub Pages, Netlify, Vercel, or Render</strong>, you get:</p><ul><li>🚀&nbsp;<strong>Near-instant page loads</strong>&nbsp;(static files served directly from edge CDNs).</li><li>🛡️&nbsp;<strong>Zero database vulnerabilities</strong>&nbsp;(nothing for hackers to exploit).</li><li>💰&nbsp;<strong>$0/month hosting costs; depending on how popular your site is</strong></li></ul><h2 id="get-involved">Get Involved</h2><p><strong>StaticGhost </strong>is completely open-source under the MIT license. You can clone the project, run the desktop suite locally, and publish your own automated static blogs.</p><ul><li><strong>GitHub Repository</strong>:&nbsp;<a href="https://github.com/Swapp-Technologies-LLC/staticGhost?ref=localhost">Swapp-Technologies-LLC/staticGhost</a></li><li><strong>Our Website</strong>:&nbsp;<a href="https://swapp.solutions/?ref=localhost" rel="noreferrer">Swapp.Solutions</a></li><li><strong>Check Out Other Case Studies: </strong><a href="https://www.swapp.solutions/Case%20Studies.html?ref=localhost" rel="noreferrer"><strong>Swapp Tech Portfolio</strong></a></li></ul><p>If you find it useful, feel free to contribute, open issues, or suggest new static compilation modules. Happy writing!</p>
+          </div>
+          
+          
+        <footer class="static-suite-footer" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #334155; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.6; font-family: system-ui, -apple-system, sans-serif;">
+          <div style="margin-bottom: 0.5rem;">
+            Generated with help from <a href="https://swapp.solutions" target="_blank" style="color: #818cf8; text-decoration: none; font-weight: 600;">Swapp Technologies LLC</a>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="https://ghost.org/pricing/" target="_blank" style="color: #6366f1; text-decoration: none;">Donate to Ghost</a>
+            <span style="color: #475569;">•</span>
+            <a href="https://opencollective.com/electron" target="_blank" style="color: #6366f1; text-decoration: none;">Donate to Electron</a>
+            <span style="color: #475569;">•</span>
+            <a href="https://www.docker.com/" target="_blank" style="color: #6366f1; text-decoration: none;">Support Docker</a>
+            <span style="color: #475569;">•</span>
+            <a href="https://github.com/Swapp-Technologies-LLC/staticGhost#readme" target="_blank" style="color: #6366f1; text-decoration: none;">How to Build Your Own (Guide)</a>
+          </div>
+        </footer>
+      
+        </article>
+      
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="extPricingTables cid-sj7HCe8tfG" id="extPricingTables9-77">
+    <div class="container-fluid">
+        <h2 class="mbr-fonts-style mbr-section-title align-center mbr-light display-2"><strong>Work</strong> on a <strong>Solution</strong> with <strong>Swapp</strong></h2>
+        <h3 class="mbr-fonts-style mbr-section-subtitle align-center mbr-light pt-2 display-7">You can contact us in multiple ways!</h3>
+            <br>
+
+<section class="footer2 cid-sj7HMOEcs1" id="footer003-78">
+
+    
+
+    
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-4 col-md-12 align-left">
+                <div class="navbar-brand">
+                    <span class="navbar-logo">
+                        <img src="assets/images/swapp-tech-llc-logo.svg" alt="">
+                    </span>
+                    
+
+                </div>
+            </div>
+            <div class="col-12 col-lg-2 col-md-6 align-left">
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="page2.html#top" class="text-primary">Frequently Asked Questions</a></h5>
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="index.html#form001-2l" class="text-primary">Contact Us</a></h5>
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="coming_soon_blog.html#top" class="text-primary">Blog</a></h5>
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="Portfolio.html#top" class="text-primary">Case Studies</a></h5>
+                
+            </div>
+
+            
+            <div class="col-12 col-lg-4 col-md-12">
+                <h5 class="mbr-fonts-style align-left form-title mbr-semibold pb-4 display-4">Sign up for our Newsletter</h5>
+                <form action="" name="Form Name" method="POST" class="mbr-form form-with-styler">
+                    <div class="form-row">
+                        <div hidden="hidden" data-form-alert="" class="alert alert-success col-12">Thanks for filling
+                            out
+                            the form!</div>
+                        <div hidden="hidden" data-form-alert-danger="" class="alert alert-danger col-12">Oops...! some
+                            problem!</div>
+                    </div>
+                    <div class="dragArea form-row">
+                        <div class="col form-group" data-for="email">
+                            <input type="email" name="email" placeholder="Email" data-form-field="email" class="form-control display-7" required="required" value="" id="email-footer003-78">
+                        </div>
+                        <div class="col-auto"><a type="submit" class="btn btn-success display-7"><span class="mobi-mbri mobi-mbri-right mbr-iconfont mbr-iconfont-btn"></span></a></div>
+                    </div>
+                <span class="gdpr-block">
+<label>
+<span class="textGDPR display-7" style="color: #a7a7a7"><input type="checkbox" name="gdpr" id="gdpr-footer003-78" required="">By continuing you agree to our <a style="color: #149dcc; text-decoration: none;" href="terms.html">Terms of Service</a> and <a style="color: #149dcc; text-decoration: none;" href="policy.html">Privacy Policy</a>.</span>
+</label>
+</span></form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="social1 cid-sj7HNvmO6g" id="footer001-79">
+
+    
+    
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12 col-lg-7 px-4 align-right">
+                <div class="social-list">
+                    <div class="soc-item">
+                        <a href="https://www.instagram.com/swapp_tech_llc/" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social socicon-instagram socicon" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="https://www.linkedin.com/company/swapp-technologies-llc/" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social fa-linkedin-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="https://www.facebook.com/swappTech/" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social fa-facebook-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="https://twitter.com/SwappTechLLC" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social fa-twitter-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="mailto:sales@swapp.solutions?subject=Hi%20Swapp%20Tech!%F0%9F%91%8B%20%20I%20was%20checking%20out%20your%20website...&body=Hi%20Swapp%20Tech!%20I%20didn%27t%20complete%20changing%20the%20prefilled%20message%20yet%20lol...%F0%9F%98%85">
+                            <span class="mbr-iconfont mbr-iconfont-social li_paperplane" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+
+                    
+
+                    
+
+                    
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+</section>
+
+<section class="footer2 cid-sfJiYNeXAL" once="footers" id="footer002-u">
+
+    
+
+    
+
+    <div class="container">
+        <div class="media-container-row align-center">
+            <div class="col-12">
+                <p class="mbr-text mbr-regular mb-0 mbr-fonts-style display-4">
+                    © Copyright 2020 Swapp Technologies LLC - All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script src="assets/web/assets/jquery/jquery.min.js"></script>
+  <script src="assets/popper/popper.min.js"></script>
+  <script src="assets/tether/tether.min.js"></script>
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script src="assets/web/assets/cookies-alert-plugin/cookies-alert-core.js"></script>
+  <script src="assets/web/assets/cookies-alert-plugin/cookies-alert-script.js"></script>
+  <script src="assets/smoothscroll/smooth-scroll.js"></script>
+  <script src="assets/dropdown/js/nav-dropdown.js"></script>
+  <script src="assets/dropdown/js/navbar-dropdown.js"></script>
+  <script src="assets/touchswipe/jquery.touch-swipe.min.js"></script>
+  <script src="assets/parallax/jarallax.min.js"></script>
+  <script src="assets/playervimeo/vimeo_player.js"></script>
+  <script src="assets/sociallikes/social-likes.js"></script>
+  <script src="assets/theme/js/script.js"></script>
+  
+  
+  
+<input name="cookieData" type="hidden" data-cookie-cookiesAlertType='false' data-cookie-customDialogSelector='null' data-cookie-colorText='#424a4d' data-cookie-colorBg='rgb(234, 239, 241)' data-cookie-opacityOverlay='80' data-cookie-bgOpacity='undefined' data-cookie-textButton='Agree' data-cookie-rejectText='REJECT' data-cookie-colorButton='' data-cookie-rejectColor='' data-cookie-colorLink='#424a4d' data-cookie-underlineLink='true' data-cookie-text="We use cookies to give you the best experience. Read our <a href='privacy.html'>cookie policy</a>.">
+   <div id="scrollToTop" class="scrollToTop mbr-arrow-up"><a style="text-align: center;"><i class="mbr-arrow-up-icon mbr-arrow-up-icon-cm cm-icon cm-icon-smallarrow-up"></i></a></div>
+  
+</body>
+</html>
