@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html  lang="en">
+<head>
+  
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <link rel="shortcut icon" href="assets/images/swapp-tech-llc-logo-2-96x105.png" type="image/x-icon">
+  <meta name="description" content="">
+  
+  
+  <title>Building an Automated, Rate-Limit-Free GitHub Changelog for Static Sites Using GitHub Actions</title>
+  
+  <meta name="description" content="As developers managing modern web portfolios, agency sites, or open-source software, keeping visitors updated on what we are building is crucial. However, manually writing release notes for every code update is tedious—and third-party changelog SaaS widgets often come with monthly fees, unwanted branding, or invasive tracking scripts.
+
+When building out the digital platforms for SWAPP Technologies and ¡Hola from Ola!, I wanted an automated, self-hosted activity changelog that would aggregate pub">
+  <meta property="og:title" content="Building an Automated, Rate-Limit-Free GitHub Changelog for Static Sites Using GitHub Actions">
+  <meta property="og:description" content="As developers managing modern web portfolios, agency sites, or open-source software, keeping visitors updated on what we are building is crucial. However, manually writing release notes for every code update is tedious—and third-party changelog SaaS widgets often come with monthly fees, unwanted branding, or invasive tracking scripts.
+
+When building out the digital platforms for SWAPP Technologies and ¡Hola from Ola!, I wanted an automated, self-hosted activity changelog that would aggregate pub">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://blog.swapp.solutions/building-an-automated-rate-limit-free-github-changelog-for-static-sites-using-github-actions.html">
+  <meta property="og:image" content="http://localhost:2368/content/images/2026/08/github_changelog_hero_1786213389501.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "sample-token"}'></script>
+
+  <link rel="stylesheet" href="assets/web/assets/mobirise-icons2/mobirise2.css">
+  <link rel="stylesheet" href="assets/web/assets/mobirise-icons/mobirise-icons.css">
+  <link rel="stylesheet" href="assets/FontAwesome/css/font-awesome.css">
+  <link rel="stylesheet" href="assets/linecons/style.css">
+  <link rel="stylesheet" href="assets/tether/tether.min.css">
+  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/web/assets/gdpr-plugin/gdpr-styles.css">
+  <link rel="stylesheet" href="assets/popup-overlay-plugin/style.css">
+  <link rel="stylesheet" href="assets/dropdown/css/style.css">
+  <link rel="stylesheet" href="assets/socicon/css/styles.css">
+  <link rel="preload" href="https://fonts.googleapis.com/css?family=Barlow:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Barlow:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap"></noscript>
+  <link rel="preload" as="style" href="assets/mobirise/css/mbr-additional.css?v=jtFBoa"><link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=jtFBoa" type="text/css">
+
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="assets/images/safari-pinned-tab.svg" color="#5bbad5">
+<meta name="msapplication-TileColor" content="#da532c">
+<meta name="msapplication-TileImage" content="/mstile-144x144.png">
+<meta name="theme-color" content="#f4f4f4">
+<!-- Start of Async Drift Code -->
+    <script>
+        "use strict";
+
+        !function() {
+        var t = window.driftt = window.drift = window.driftt || [];
+        if (!t.init) {
+            if (t.invoked) return void (window.console && console.error && console.error("Drift snippet included twice."));
+            t.invoked = !0, t.methods = [ "identify", "config", "track", "reset", "debug", "show", "ping", "page", "hide", "off", "on" ], 
+            t.factory = function(e) {
+            return function() {
+                var n = Array.prototype.slice.call(arguments);
+                return n.unshift(e), t.push(n), t;
+            };
+            }, t.methods.forEach(function(e) {
+            t[e] = t.factory(e);
+            }), t.load = function(t) {
+            var e = 3e5, n = Math.ceil(new Date() / e) * e, o = document.createElement("script");
+            o.type = "text/javascript", o.async = !0, o.crossorigin = "anonymous", o.src = "https://js.driftt.com/include/" + n + "/" + t + ".js";
+            var i = document.getElementsByTagName("script")[0];
+            i.parentNode.insertBefore(o, i);
+            };
+        }
+        }();
+        drift.SNIPPET_VERSION = '0.3.1';
+        drift.load('iapu74twhe4e');
+    </script>
+<!-- End of Async Drift Code -->
+<script src="https://kit.fontawesome.com/b8beb7e326.js" crossorigin="anonymous"></script>
+<!-- GHOST_META_TAGS -->
+</head>
+<body>
+  
+  <section class="menu cid-rwG64JC5c0" once="menu" id="menu01-0">
+
+    
+
+    <nav class="navbar navbar-expand beta-menu navbar-dropdown align-items-center navbar-fixed-top navbar-toggleable-sm bg-color transparent">
+        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </button>
+        <div class="menu-logo">
+            <div class="navbar-brand">
+                <span class="navbar-logo">
+                    <a href="#">
+                        <img src="assets/images/swapp-tech-llc-logo-2-96x105.png" alt="" style="height: 3rem;">
+                    </a>
+                </span>
+                <span class="mbr-regular navbar-caption-wrap"><a class="navbar-caption text-black text-primary display-5" href="index.html">Swapp Technologies LLC</a></span>
+            </div>
+        </div>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav nav-dropdown" data-app-modern-menu="true"><li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="Case Studies.html" aria-expanded="false">Case Studies</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link link text-black text-primary display-4" href="http://swapp.solutions/blog">News</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="FAQs.html">FAQs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="Services.html">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link link text-black text-primary display-4" href="index.html#form001-2l">Contact&nbsp; Us</a>
+                </li></ul>
+            <div class="navbar-buttons mbr-section-btn"><a class="btn btn-sm btn-black display-4" href="https://swapptech-client-portal.hbportal.co/app/">Access <br>Client Portal</a></div>
+        </div>
+    </nav>
+</section>
+
+<section class="header1 cid-seFmIiZnyo mbr-parallax-background" id="header003-1">
+    
+    <div class="mbr-overlay" style="opacity: 0.8; background-color: rgb(51, 51, 51);">
+    </div>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="content-wrapper align-left">
+                    
+                    <h1 class="mbr-section-title mbr-white mbr-semibold pb-4 mbr-fonts-style display-1">Swapp Tech Blog</h1>
+                    <h4 class="mbr-section-subtitle mbr-regular mbr-white pb-2 mbr-fonts-style display-4"><strong>ARTICLE</strong>&nbsp;/ Swapp Tech Blog</h4>
+                </div>
+                <div class="mbr-section-btn pt-3 align-center"><a class="btn btn-lg btn-white display-4" href="page1.html#content005-y">Continue Below</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="header1 cid-sgbh5fLddw" id="content005-y">
+    
+    <div class="container">
+        <div class="row">
+            <h4 class="mbr-section-subtitle mbr-regular pb-2 mbr-fonts-style display-4"><strong>ARTICLE </strong>/ Swapp Tech Blog</h4>
+            <div class="col-lg-12">
+                <div class="content-wrapper align-left">
+                    <h3 class="mbr-section-subtitle mbr-regular pb-2 mbr-fonts-style display-5"><strong>Continued:&nbsp;</strong>Swapp Tech Blog</h3>
+                    
+                </div>
+            </div>
+            <div class="col-lg-12">
+                
+        <article class="post-card">
+          
+        <div class="post-header">
+          <span class="affiliate-badge">📢 Sponsored / Affiliate Disclosure Included</span>
+          <h1>Building an Automated, Rate-Limit-Free GitHub Changelog for Static Sites Using GitHub Actions</h1>
+          <div class="post-meta">
+            <span>By Ola Bamisaiye</span> • 
+            <span>8/8/2026</span> • 
+            <span>⏱️ 7 min read</span>
+          </div>
+        </div>
+      
+          <div class="post-body">
+            <p>As developers managing modern web portfolios, agency sites, or open-source software, keeping visitors updated on what we are building is crucial. However, manually writing release notes for every code update is tedious—and third-party changelog SaaS widgets often come with monthly fees, unwanted branding, or invasive tracking scripts.</p><p>When building out the digital platforms for&nbsp;<a href="https://www.swapp.solutions/?ref=localhost">SWAPP Technologies</a>&nbsp;and&nbsp;<a href="https://checkout.olabamisaiye.me/?ref=localhost">¡Hola from Ola!</a>, I wanted an automated, self-hosted activity changelog that would aggregate public commits, version releases, pull requests, and closed issues across all my GitHub repositories—without incurring API rate limits or runtime server costs.</p><p>Here is a deep dive into how I solved this challenge using&nbsp;<strong>GitHub Actions</strong>, the&nbsp;<strong>GitHub REST API</strong>, and a zero-latency static JSON architecture on&nbsp;<strong>GitHub Pages</strong>.</p><hr><h2 id="%F0%9F%9B%91-the-problem-client-side-api-rate-limits-saas-bloat">🛑 The Problem: Client-Side API Rate Limits &amp; SaaS Bloat</h2><p>If you try to build a live developer feed by making direct JavaScript&nbsp;<code>fetch()</code>&nbsp;calls from your visitor's browser to GitHub's public API endpoint (<code>https://api.github.com/users/{username}/events/public</code>), you immediately run into two major bottlenecks:</p><ol><li><strong>Strict API Rate Limits</strong>: GitHub enforces a strict limit of&nbsp;<a href="https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api?ref=localhost">60 unauthenticated API requests per hour per IP address</a>. If multiple visitors view your site or refresh the page, your changelog breaks with HTTP 403 rate-limit errors.</li><li><strong>Exposing Secrets</strong>: Passing a personal access token (<code>GITHUB_TOKEN</code>) inside client-side JavaScript to bypass the rate limit is a security anti-pattern, as it exposes your authentication token to anyone inspecting browser network traffic.</li></ol><h3 id="%F0%9F%92%A1-the-solution-asynchronous-build-time-aggregation">💡 The Solution: Asynchronous Build-Time Aggregation</h3><p>Instead of forcing site visitors to query GitHub’s servers, we move the data retrieval to an&nbsp;<strong>asynchronous build pipeline</strong>:</p><figure class="kg-card kg-image-card"><img src="http://localhost:2368/content/images/2026/08/async_build_aggregation_diagram_1786214745260.jpg" class="kg-image" alt="" loading="lazy" width="1376" height="768" srcset="http://localhost:2368/content/images/size/w600/2026/08/async_build_aggregation_diagram_1786214745260.jpg 600w, http://localhost:2368/content/images/size/w1000/2026/08/async_build_aggregation_diagram_1786214745260.jpg 1000w, http://localhost:2368/content/images/2026/08/async_build_aggregation_diagram_1786214745260.jpg 1376w" sizes="(min-width: 720px) 720px"></figure><p>By decoupling API fetching from page rendering, visitors read a statically hosted&nbsp;<code>changelog.json</code>&nbsp;directly from GitHub Pages. The result is instant load times, zero API rate limits, and zero hosting costs.</p><hr><h2 id="%F0%9F%94%8D-understanding-the-github-rest-api-endpoints">🔍 Understanding the GitHub REST API &amp; Endpoints</h2><p>GitHub provides robust REST API endpoints for accessing user event streams:</p><ul><li><strong>Official Endpoint</strong>:&nbsp;<code>GET https://api.github.com/users/{username}/events/public</code></li><li><strong>Documentation</strong>:&nbsp;<a href="https://docs.github.com/en/rest/activity/events?ref=localhost#list-public-events-for-a-user">GitHub REST API — List Public Events for a User</a></li></ul><h3 id="event-payload-structure">Event Payload Structure</h3><p>The GitHub API returns an array of event objects. To create a meaningful developer changelog, we target four specific event types while filtering out noise like stars (<code>WatchEvent</code>) or forks (<code>ForkEvent</code>):</p><ol><li><strong><code>PushEvent</code></strong>: Triggered when code is pushed to a repository branch. Contains an array of commit objects with SHA hashes and commit messages.</li><li><strong><code>ReleaseEvent</code></strong>: Triggered when a new release tag or release note is published (<a href="https://docs.github.com/en/rest/releases/releases?ref=localhost">GitHub Release API Docs</a>).</li><li><strong><code>PullRequestEvent</code></strong>: Triggered when pull requests are opened, merged, or closed (<a href="https://docs.github.com/en/rest/pulls/pulls?ref=localhost">GitHub Pull Requests API Docs</a>).</li><li><strong><code>IssuesEvent</code></strong>: Triggered when issues are opened or resolved (<a href="https://docs.github.com/en/rest/issues/issues?ref=localhost">GitHub Issues API Docs</a>).</li></ol><hr><h2 id="%E2%9A%99%EF%B8%8F-setting-up-the-github-action-workflow">⚙️ Setting Up the GitHub Action Workflow</h2><p>To automate the pipeline, create a workflow file inside your website repository at&nbsp;<code>.github/workflows/update-changelog.yml</code>.</p><p>This workflow utilizes&nbsp;<a href="https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows?ref=localhost#schedule">GitHub Actions Scheduled Events (Cron)</a>&nbsp;to run automatically every hour:</p><figure class="kg-card kg-code-card"><pre><code class="language-yaml">name: Generate Public GitHub Changelog
+
+on:
+  schedule:
+    - cron: '0 * * * *' # Runs every hour on the hour
+  workflow_dispatch: # Allows manual trigger from GitHub Actions UI
+
+permissions:
+  contents: write
+
+jobs:
+  build-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Fetch &amp; Process GitHub Public Activity
+        run: |
+          python -c "
+          import urllib.request, json, os, datetime
+
+          USERNAME = '${{ github.repository_owner }}'
+          url = f'https://api.github.com/users/{USERNAME}/events/public'
+          req = urllib.request.Request(url, headers={'User-Agent': 'GitHub-Action-Changelog-Generator'})
+
+          try:
+              with urllib.request.urlopen(req) as resp:
+                  events = json.loads(resp.read().decode('utf-8'))
+              
+              changelog = []
+              for event in events:
+                  repo = event.get('repo', {}).get('name', '').split('/')[-1]
+                  created_at = event.get('created_at', '')
+                  event_type = event.get('type')
+                  payload = event.get('payload', {})
+                  
+                  # 1. CODE COMMITS
+                  if event_type == 'PushEvent':
+                      for commit in payload.get('commits', []):
+                          msg = commit.get('message', '').strip()
+                          if msg and not msg.startswith('Merge'):
+                              title = msg.split('\n')[0] # Extract first line
+                              changelog.append({
+                                  'type': 'commit',
+                                  'repo': repo,
+                                  'message': title,
+                                  'sha': commit.get('sha', '')[:7],
+                                  'date': created_at
+                              })
+
+                  # 2. RELEASES
+                  elif event_type == 'ReleaseEvent':
+                      rel_name = payload.get('release', {}).get('name') or payload.get('release', {}).get('tag_name')
+                      changelog.append({
+                          'type': 'release',
+                          'repo': repo,
+                          'message': f'Published Release {rel_name}',
+                          'sha': '',
+                          'date': created_at
+                      })
+
+                  # 3. PULL REQUESTS
+                  elif event_type == 'PullRequestEvent':
+                      action = payload.get('action')
+                      pr = payload.get('pull_request', {})
+                      pr_title = pr.get('title', '')
+                      pr_num = pr.get('number', '')
+                      is_merged = pr.get('merged', False)
+
+                      if action == 'closed' and is_merged:
+                          msg = f'Merged PR #{pr_num}: {pr_title}'
+                      elif action == 'opened':
+                          msg = f'Opened PR #{pr_num}: {pr_title}'
+                      else:
+                          continue
+
+                      changelog.append({
+                          'type': 'pr',
+                          'repo': repo,
+                          'message': msg,
+                          'sha': '',
+                          'date': created_at
+                      })
+
+                  # 4. ISSUES
+                  elif event_type == 'IssuesEvent':
+                      action = payload.get('action')
+                      issue = payload.get('issue', {})
+                      issue_title = issue.get('title', '')
+                      issue_num = issue.get('number', '')
+
+                      if action in ['opened', 'closed']:
+                          status_label = 'Resolved Issue' if action == 'closed' else 'Opened Issue'
+                          changelog.append({
+                              'type': 'issue',
+                              'repo': repo,
+                              'message': f'{status_label} #{issue_num}: {issue_title}',
+                              'sha': '',
+                              'date': created_at
+                          })
+
+              # Save top 50 recent events to changelog.json
+              with open('changelog.json', 'w', encoding='utf-8') as f:
+                  json.dump(changelog[:50], f, indent=2)
+              print('Changelog JSON updated successfully.')
+          except Exception as e:
+              print(f'Error updating changelog: {e}')
+          "
+
+      - name: Commit &amp; Push Updated Changelog JSON
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action Bot"
+          git add changelog.json
+          git diff --quiet &amp;&amp; git diff --staged --quiet || (git commit -m "chore: auto-update public changelog.json" &amp;&amp; git push)</code></pre><figcaption><p><span style="white-space: pre-wrap;">The Magical GitHub Action that does most of the work 💪🏾</span></p></figcaption></figure><hr><h2 id="%F0%9F%8E%A8-building-the-responsive-frontend-changeloghtml">🎨 Building the Responsive Frontend (<code>changelog.html</code>)</h2><p>On the client side, we create a clean, responsive HTML page matching our dark-mode design system. The page contains an empty container&nbsp;<code>&lt;div id="changelog-feed"&gt;&lt;/div&gt;</code>&nbsp;and a lightweight JavaScript snippet that fetches&nbsp;<code>changelog.json</code>&nbsp;on page load:</p><figure class="kg-card kg-code-card"><pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Developer Activity &amp; Changelog&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg-color: #1a1a1a;
+      --card-bg: #232323;
+      --text-white: #ffffff;
+      --text-muted: #a7a7a7;
+      --border-color: #333333;
+    }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 40px 20px;
+    }
+    .container { max-width: 800px; margin: 0 auto; }
+    .header { border-bottom: 2px solid var(--border-color); padding-bottom: 20px; margin-bottom: 30px; }
+    .header h1 { color: var(--text-white); margin: 0 0 10px 0; font-size: 2.2rem; }
+    .header p { color: var(--text-muted); margin: 0; }
+    .timeline { position: relative; padding-left: 20px; border-left: 2px solid var(--border-color); }
+    .timeline-item { position: relative; margin-bottom: 22px; padding-left: 20px; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -27px; top: 12px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background-color: var(--event-color, #ff8100);
+      box-shadow: 0 0 8px var(--event-color, #ff8100);
+    }
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 8px; padding: 14px 18px;
+      border: 1px solid var(--border-color);
+    }
+    .card-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; font-size: 0.85rem;
+    }
+    .badge-wrap { display: flex; align-items: center; gap: 8px; }
+    .type-badge {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 4px; color: #fff;
+    }
+    .repo-tag { color: var(--text-white); font-weight: 600; font-size: 0.9rem; }
+    .date-tag { color: var(--text-muted); font-size: 0.8rem; }
+    .card-msg { margin: 4px 0 0 0; font-size: 1rem; color: var(--text-white); }
+    .sha-tag { font-family: monospace; color: var(--text-muted); font-size: 0.8rem; }
+    .loading { text-align: center; color: var(--text-muted); font-style: italic; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="header"&gt;
+      &lt;h1&gt;🚀 Developer Activity &amp; Changelog&lt;/h1&gt;
+      &lt;p&gt;Automated public feed tracking commits, releases, pull requests, and issues across GitHub repositories.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;!-- EMPTY BODY CONTAINER FOR JAVASCRIPT CONTENT --&gt;
+    &lt;div id="changelog-feed" class="timeline"&gt;
+      &lt;div class="loading"&gt;Loading activity feed...&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    const EVENT_CONFIG = {
+      commit:  { label: 'Commit',       color: '#ff8100' },
+      release: { label: 'Release',      color: '#25d366' },
+      pr:      { label: 'Pull Request', color: '#a855f7' },
+      issue:   { label: 'Issue',        color: '#06b6d4' }
+    };
+    async function loadChangelog() {
+      const feedEl = document.getElementById('changelog-feed');
+      try {
+        const response = await fetch('changelog.json');
+        if (!response.ok) throw new Error('Data not found');
+        const data = await response.json();
+        if (!data || data.length === 0) {
+          feedEl.innerHTML = '&lt;div class="loading"&gt;No recent public activity found.&lt;/div&gt;';
+          return;
+        }
+        feedEl.innerHTML = data.map(item =&gt; {
+          const cfg = EVENT_CONFIG[item.type] || EVENT_CONFIG.commit;
+          const formattedDate = new Date(item.date).toLocaleDateString('en-US', {
+            month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+          return `
+            &lt;div class="timeline-item" style="--event-color: ${cfg.color}"&gt;
+              &lt;div class="card"&gt;
+                &lt;div class="card-meta"&gt;
+                  &lt;div class="badge-wrap"&gt;
+                    &lt;span class="type-badge" style="background: ${cfg.color}"&gt;${cfg.label}&lt;/span&gt;
+                    &lt;span class="repo-tag"&gt;${item.repo}&lt;/span&gt;
+                    ${item.sha ? `&lt;span class="sha-tag"&gt;#${item.sha}&lt;/span&gt;` : ''}
+                  &lt;/div&gt;
+                  &lt;span class="date-tag"&gt;${formattedDate}&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;p class="card-msg"&gt;${escapeHtml(item.message)}&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          `;
+        }).join('');
+      } catch (err) {
+        feedEl.innerHTML = '&lt;div class="loading"&gt;Activity feed will update on the next automated GitHub run.&lt;/div&gt;';
+      }
+    }
+    function escapeHtml(str) {
+      return str.replace(/[&amp;&lt;&gt;"']/g, m =&gt; ({
+        '&amp;': '&amp;amp;', '&lt;': '&amp;lt;', '&gt;': '&amp;gt;', '"': '&amp;quot;', "'": '&amp;#039;'
+      })[m]);
+    }
+    document.addEventListener('DOMContentLoaded', loadChangelog);
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre><figcaption><p><span style="white-space: pre-wrap;">Example of a Responsive Frontend</span></p></figcaption></figure><hr><h2 id="%F0%9F%93%B7-the-result-automated-live-changelog-in-action">📷 The Result: Automated Live Changelog in Action</h2><p>Below is an example screenshot of the working changelog feed deployed live on the site:</p><figure class="kg-card kg-image-card"><img src="https://127.0.0.1:54142/assets/images/changelog-live-preview.png" class="kg-image" alt="Live Working GitHub Changelog UI Placeholder" loading="lazy"></figure><p><em>Figure 1: Real-time aggregated developer activity feed featuring color-coded badges for commits, releases, merged PRs, and resolved issues.</em></p><hr><h2 id="%F0%9F%8E%AF-conclusion">🎯 Conclusion</h2><p>By combining&nbsp;<strong>GitHub Actions</strong>,&nbsp;<strong><code>urllib</code> Python processing</strong>, and&nbsp;<strong>GitHub Pages static JSON delivery</strong>, we built an enterprise-grade developer changelog system with:</p><ul><li><strong>$0 Monthly Overhead</strong>: Leverages free GitHub Actions compute minutes and free GitHub Pages static hosting.</li><li><strong>Zero API Rate Limits</strong>: Page views hit local static&nbsp;<code>changelog.json</code>&nbsp;files instead of external API endpoints.</li><li><strong>Full Customization</strong>: Complete styling control over color palettes, typography, and event filtering without third-party iframe badges.</li></ul><p>Whether you're running a personal dev portfolio or an IT consulting agency like&nbsp;<a href="https://www.swapp.solutions/?ref=localhost">SWAPP Technologies</a>, this architecture gives your visitors a transparent, automated window into your ongoing software engineering journey!</p>
+          </div>
+          
+          
+        <footer class="static-suite-footer" style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid #334155; font-size: 0.8rem; color: #94a3b8; text-align: center; line-height: 1.6; font-family: system-ui, -apple-system, sans-serif;">
+          <div style="margin-bottom: 0.5rem;">
+            Generated with help from <a href="https://swapp.solutions" target="_blank" style="color: #818cf8; text-decoration: none; font-weight: 600;">Swapp Technologies LLC</a>
+          </div>
+          <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+            <a href="https://ghost.org/pricing/" target="_blank" style="color: #6366f1; text-decoration: none;">Donate to Ghost</a>
+            <span style="color: #475569;">•</span>
+            <a href="https://opencollective.com/electron" target="_blank" style="color: #6366f1; text-decoration: none;">Donate to Electron</a>
+            <span style="color: #475569;">•</span>
+            <a href="https://www.docker.com/" target="_blank" style="color: #6366f1; text-decoration: none;">Support Docker</a>
+            <span style="color: #475569;">•</span>
+            <a href="https://github.com/Swapp-Technologies-LLC/staticGhost#readme" target="_blank" style="color: #6366f1; text-decoration: none;">How to Build Your Own (Guide)</a>
+          </div>
+        </footer>
+      
+        </article>
+      
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="extPricingTables cid-sj7HCe8tfG" id="extPricingTables9-77">
+    <div class="container-fluid">
+        <h2 class="mbr-fonts-style mbr-section-title align-center mbr-light display-2"><strong>Work</strong> on a <strong>Solution</strong> with <strong>Swapp</strong></h2>
+        <h3 class="mbr-fonts-style mbr-section-subtitle align-center mbr-light pt-2 display-7">You can contact us in multiple ways!</h3>
+            <br>
+
+<section class="footer2 cid-sj7HMOEcs1" id="footer003-78">
+
+    
+
+    
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-4 col-md-12 align-left">
+                <div class="navbar-brand">
+                    <span class="navbar-logo">
+                        <img src="assets/images/swapp-tech-llc-logo.svg" alt="">
+                    </span>
+                    
+
+                </div>
+            </div>
+            <div class="col-12 col-lg-2 col-md-6 align-left">
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="page2.html#top" class="text-primary">Frequently Asked Questions</a></h5>
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="index.html#form001-2l" class="text-primary">Contact Us</a></h5>
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="coming_soon_blog.html#top" class="text-primary">Blog</a></h5>
+                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="Portfolio.html#top" class="text-primary">Case Studies</a></h5>
+                
+            </div>
+
+            
+            <div class="col-12 col-lg-4 col-md-12">
+                <h5 class="mbr-fonts-style align-left form-title mbr-semibold pb-4 display-4">Sign up for our Newsletter</h5>
+                <form action="" name="Form Name" method="POST" class="mbr-form form-with-styler">
+                    <div class="form-row">
+                        <div hidden="hidden" data-form-alert="" class="alert alert-success col-12">Thanks for filling
+                            out
+                            the form!</div>
+                        <div hidden="hidden" data-form-alert-danger="" class="alert alert-danger col-12">Oops...! some
+                            problem!</div>
+                    </div>
+                    <div class="dragArea form-row">
+                        <div class="col form-group" data-for="email">
+                            <input type="email" name="email" placeholder="Email" data-form-field="email" class="form-control display-7" required="required" value="" id="email-footer003-78">
+                        </div>
+                        <div class="col-auto"><a type="submit" class="btn btn-success display-7"><span class="mobi-mbri mobi-mbri-right mbr-iconfont mbr-iconfont-btn"></span></a></div>
+                    </div>
+                <span class="gdpr-block">
+<label>
+<span class="textGDPR display-7" style="color: #a7a7a7"><input type="checkbox" name="gdpr" id="gdpr-footer003-78" required="">By continuing you agree to our <a style="color: #149dcc; text-decoration: none;" href="terms.html">Terms of Service</a> and <a style="color: #149dcc; text-decoration: none;" href="policy.html">Privacy Policy</a>.</span>
+</label>
+</span></form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="social1 cid-sj7HNvmO6g" id="footer001-79">
+
+    
+    
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-md-12 col-lg-7 px-4 align-right">
+                <div class="social-list">
+                    <div class="soc-item">
+                        <a href="https://www.instagram.com/swapp_tech_llc/" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social socicon-instagram socicon" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="https://www.linkedin.com/company/swapp-technologies-llc/" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social fa-linkedin-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="https://www.facebook.com/swappTech/" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social fa-facebook-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="https://twitter.com/SwappTechLLC" target="_blank">
+                            <span class="mbr-iconfont mbr-iconfont-social fa-twitter-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+                    <div class="soc-item">
+                        <a href="mailto:sales@swapp.solutions?subject=Hi%20Swapp%20Tech!%F0%9F%91%8B%20%20I%20was%20checking%20out%20your%20website...&body=Hi%20Swapp%20Tech!%20I%20didn%27t%20complete%20changing%20the%20prefilled%20message%20yet%20lol...%F0%9F%98%85">
+                            <span class="mbr-iconfont mbr-iconfont-social li_paperplane" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
+                        </a>
+                    </div>
+
+                    
+
+                    
+
+                    
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+</section>
+
+<section class="footer2 cid-sfJiYNeXAL" once="footers" id="footer002-u">
+
+    
+
+    
+
+    <div class="container">
+        <div class="media-container-row align-center">
+            <div class="col-12">
+                <p class="mbr-text mbr-regular mb-0 mbr-fonts-style display-4">
+                    © Copyright 2020 Swapp Technologies LLC - All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<script src="assets/web/assets/jquery/jquery.min.js"></script>
+  <script src="assets/popper/popper.min.js"></script>
+  <script src="assets/tether/tether.min.js"></script>
+  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
+  <script src="assets/web/assets/cookies-alert-plugin/cookies-alert-core.js"></script>
+  <script src="assets/web/assets/cookies-alert-plugin/cookies-alert-script.js"></script>
+  <script src="assets/smoothscroll/smooth-scroll.js"></script>
+  <script src="assets/dropdown/js/nav-dropdown.js"></script>
+  <script src="assets/dropdown/js/navbar-dropdown.js"></script>
+  <script src="assets/touchswipe/jquery.touch-swipe.min.js"></script>
+  <script src="assets/parallax/jarallax.min.js"></script>
+  <script src="assets/playervimeo/vimeo_player.js"></script>
+  <script src="assets/sociallikes/social-likes.js"></script>
+  <script src="assets/theme/js/script.js"></script>
+  
+  
+  
+<input name="cookieData" type="hidden" data-cookie-cookiesAlertType='false' data-cookie-customDialogSelector='null' data-cookie-colorText='#424a4d' data-cookie-colorBg='rgb(234, 239, 241)' data-cookie-opacityOverlay='80' data-cookie-bgOpacity='undefined' data-cookie-textButton='Agree' data-cookie-rejectText='REJECT' data-cookie-colorButton='' data-cookie-rejectColor='' data-cookie-colorLink='#424a4d' data-cookie-underlineLink='true' data-cookie-text="We use cookies to give you the best experience. Read our <a href='privacy.html'>cookie policy</a>.">
+   <div id="scrollToTop" class="scrollToTop mbr-arrow-up"><a style="text-align: center;"><i class="mbr-arrow-up-icon mbr-arrow-up-icon-cm cm-icon cm-icon-smallarrow-up"></i></a></div>
+  
+</body>
+</html>

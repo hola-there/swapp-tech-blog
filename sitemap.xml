@@ -2,11 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://blog.swapp.solutions/</loc>
-    <lastmod>2026-08-05</lastmod>
+    <lastmod>2026-08-08</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   
+  <url>
+    <loc>https://blog.swapp.solutions/building-an-automated-rate-limit-free-github-changelog-for-static-sites-using-github-actions.html</loc>
+    <lastmod>2026-08-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://blog.swapp.solutions/how-i-finally-automated-my-ghost-to-static-blog-workflow-after-5-years-of-trying.html</loc>
     <lastmod>2026-08-04</lastmod>
