@@ -5,27 +5,21 @@
     <link>https://blog.swapp.solutions/</link>
     <description><![CDATA[Latest posts from Swapp Tech Blog]]></description>
     <atom:link href="https://blog.swapp.solutions/rss.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 08 Aug 2026 20:02:08 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 22:51:12 GMT</lastBuildDate>
     
     <item>
       <title><![CDATA[Building an Automated, Rate-Limit-Free GitHub Changelog for Static Sites Using GitHub Actions]]></title>
       <link>https://blog.swapp.solutions/building-an-automated-rate-limit-free-github-changelog-for-static-sites-using-github-actions.html</link>
       <guid isPermaLink="true">https://blog.swapp.solutions/building-an-automated-rate-limit-free-github-changelog-for-static-sites-using-github-actions.html</guid>
       <pubDate>Sat, 08 Aug 2026 20:01:56 GMT</pubDate>
-      <description><![CDATA[As developers managing modern web portfolios, agency sites, or open-source software, keeping visitors updated on what we are building is crucial. However, manually writing release notes for every code update is tedious—and third-party changelog SaaS widgets often come with monthly fees, unwanted branding, or invasive tracking scripts.
-
-When building out the digital platforms for SWAPP Technologies and ¡Hola from Ola!, I wanted an automated, self-hosted activity changelog that would aggregate pub]]></description>
+      <description><![CDATA[As developers managing modern web portfolios, agency sites, or open-source software, keeping visitors updated on what we are building is crucial. However, manually writing release notes for every code update is tedious—and third-party changelog SaaS widgets often come with monthly fees, unwanted branding, or invasive tracking scripts. When building out the digital platforms for SWAPP Technologies and ¡Hola from Ola!, I wanted an automated, self-hosted activity changelog that would…]]></description>
     </item>
     <item>
       <title><![CDATA[How I Finally Automated My Ghost-to-Static Blog Workflow (After 5 Years of Trying)]]></title>
       <link>https://blog.swapp.solutions/how-i-finally-automated-my-ghost-to-static-blog-workflow-after-5-years-of-trying.html</link>
       <guid isPermaLink="true">https://blog.swapp.solutions/how-i-finally-automated-my-ghost-to-static-blog-workflow-after-5-years-of-trying.html</guid>
       <pubDate>Tue, 04 Aug 2026 23:39:06 GMT</pubDate>
-      <description><![CDATA[Blogging in the modern web era presents a classic developer dilemma: Do you pay $9-$25+ per month to host a dynamic CMS like Ghost, or do you sacrifice the world-class Ghost writing experience for a pure static site generator like Jekyll, Hugo, or Astro?
-
-For a long time, the answer was a compromise. But today, we are officially open-sourcing StaticGhost—a desktop suite designed to run Ghost locally via Docker and export your posts to 100% free, SEO-optimized static HTML pages.
-
-Here is the stor]]></description>
+      <description><![CDATA[Blogging in the modern web era presents a classic developer dilemma: Do you pay $9-$25+ per month to host a dynamic CMS like Ghost, or do you sacrifice the world-class Ghost writing experience for a pure static site generator like Jekyll, Hugo, or Astro? For a long time, the answer was a compromise. But today, we are officially open-sourcing StaticGhost—a desktop suite designed to run Ghost locally via Docker and export your posts to 100% free, SEO-optimized static HTML pages. Here is…]]></description>
     </item>
     <item>
       <title><![CDATA[Coming soon]]></title>
