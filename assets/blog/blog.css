@@ -167,3 +167,22 @@ body { background: #efeeee; }
 @media (max-width: 991px) {
   .cid-rwG64JC5c0 .navbar-buttons .btn { justify-content: center; text-align: center; }
 }
+
+/* Back to top button: the Swapp dot-and-line arrow. The theme turns this
+   button upside down on phones, so the rotation is removed there. */
+/* Stay behind the cookie notice so its button can be pressed. */
+#scrollToTop { z-index: 900; }
+#scrollToTop a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid var(--blog-line);
+  border-radius: 8px;
+}
+#scrollToTop a:hover { background: #fff; border-color: #3b4687; }
+#scrollToTop a:focus-visible { outline: 3px solid #3b4687 !important; outline-offset: 2px; }
+#scrollToTop svg { display: block; width: 48px; height: auto; }
+@media (max-width: 500px) {
+  .mbr-arrow-up { -webkit-transform: translateX(-50%); transform: translateX(-50%); }
+}
