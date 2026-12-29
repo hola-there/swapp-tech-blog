@@ -1,65 +1,20 @@
 <!DOCTYPE html>
-<html  lang="en">
+<html lang="en">
 <head>
-  
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building an Automated, Rate-Limit-Free GitHub Changelog for Static Sites Using GitHub Actions</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="alternate" type="application/rss+xml" title="Swapp Tech Blog" href="rss.xml">
-  
-  
-  <title>Building an Automated, Rate-Limit-Free GitHub Changelog for Static Sites Using GitHub Actions</title>
-
-  <link rel="stylesheet" href="assets/web/assets/mobirise-icons2/mobirise2.css">
-  <link rel="stylesheet" href="assets/web/assets/mobirise-icons/mobirise-icons.css">
-  <link rel="stylesheet" href="assets/FontAwesome/css/font-awesome.css">
-  <link rel="stylesheet" href="assets/linecons/style.css">
-  <link rel="stylesheet" href="assets/tether/tether.min.css">
-  <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
-  <link rel="stylesheet" href="assets/web/assets/gdpr-plugin/gdpr-styles.css">
-  <link rel="stylesheet" href="assets/popup-overlay-plugin/style.css">
-  <link rel="stylesheet" href="assets/dropdown/css/style.css">
-  <link rel="stylesheet" href="assets/socicon/css/styles.css">
-  <link rel="preload" href="https://fonts.googleapis.com/css?family=Barlow:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Barlow:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap"></noscript>
-  <link rel="preload" as="style" href="assets/mobirise/css/mbr-additional.css?v=jtFBoa"><link rel="stylesheet" href="assets/mobirise/css/mbr-additional.css?v=jtFBoa" type="text/css">
-
-  
   <link rel="apple-touch-icon" href="favicon.png">
-<meta name="theme-color" content="#f4f4f4">
-<!-- Start of Async Drift Code -->
-    <script>
-        "use strict";
-
-        !function() {
-        var t = window.driftt = window.drift = window.driftt || [];
-        if (!t.init) {
-            if (t.invoked) return void (window.console && console.error && console.error("Drift snippet included twice."));
-            t.invoked = !0, t.methods = [ "identify", "config", "track", "reset", "debug", "show", "ping", "page", "hide", "off", "on" ], 
-            t.factory = function(e) {
-            return function() {
-                var n = Array.prototype.slice.call(arguments);
-                return n.unshift(e), t.push(n), t;
-            };
-            }, t.methods.forEach(function(e) {
-            t[e] = t.factory(e);
-            }), t.load = function(t) {
-            var e = 3e5, n = Math.ceil(new Date() / e) * e, o = document.createElement("script");
-            o.type = "text/javascript", o.async = !0, o.crossorigin = "anonymous", o.src = "https://js.driftt.com/include/" + n + "/" + t + ".js";
-            var i = document.getElementsByTagName("script")[0];
-            i.parentNode.insertBefore(o, i);
-            };
-        }
-        }();
-        drift.SNIPPET_VERSION = '0.3.1';
-        drift.load('iapu74twhe4e');
-    </script>
-<!-- End of Async Drift Code -->
-<script src="https://kit.fontawesome.com/b8beb7e326.js" crossorigin="anonymous"></script>
-
+  <link rel="alternate" type="application/rss+xml" title="Swapp Tech Blog" href="rss.xml">
+  <meta name="theme-color" content="#4abbe0">
+  <link rel="preload" href="assets/blog/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/blog/1-looks.css?v=2">  <!-- colors and fonts -->
+  <link rel="stylesheet" href="assets/blog/2-blocks.css?v=4"> <!-- layout -->
+  <script src="search/search-index.js"></script> <!-- made by StaticGhost: titles, addresses and tags of every post -->
+  <script src="assets/blog/looks.js?v=3"></script> <!-- gives a product's story that product's look -->
+  <script defer src="assets/blog/menu.js?v=3"></script> <!-- closes the phone menu after a tap on a link -->
   <meta name="description" content="As developers managing modern web portfolios, agency sites, or open-source software, keeping visitors updated on what we are building is crucial. However, manually writing release notes for every…">
   <meta property="og:title" content="Building an Automated, Rate-Limit-Free GitHub Changelog for Static Sites Using GitHub Actions">
   <meta property="og:description" content="As developers managing modern web portfolios, agency sites, or open-source software, keeping visitors updated on what we are building is crucial. However, manually writing release notes for every…">
@@ -67,60 +22,27 @@
   <meta property="og:url" content="https://blog.swapp.solutions/building-an-automated-rate-limit-free-github-changelog-for-static-sites-using-github-actions.html">
   <meta property="og:image" content="https://blog.swapp.solutions/content/images/2026/08/github_changelog_hero_1786213389501.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  
-
-<link rel="stylesheet" href="assets/blog/blog.css">
 </head>
-<body>
-  
-  <section class="menu cid-rwG64JC5c0" once="menu" id="menu01-0">
+<body id="page" class="post">
+<a class="skip" href="#top">Skip to the content</a>
+<!-- ========== MENU: the same as on swapp.solutions ========== -->
+<header class="menu">
+  <a class="logo" href="https://swapp.solutions/" aria-label="Swapp Technologies, home"><svg class="swapp-logo" fill="currentColor" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 123.47 37.08"><g><g><path d="M10.23,28.67v.49a3.27,3.27,0,0,0,1.85,2.41L39.18,47.15l.1,0a5,5,0,0,0,1.39.21,3.27,3.27,0,0,0,1.85-.54,4.4,4.4,0,0,0,1.7-2.94V13.79a4.4,4.4,0,0,0-1.7-2.94,3.74,3.74,0,0,0-3.24-.32l-.1,0-.09,0-27,15.52a3.27,3.27,0,0,0-1.85,2.41Zm1.76.08a1.56,1.56,0,0,1,.84-1l.09-.05L39.87,12.19a2,2,0,0,1,1.67.12A2.61,2.61,0,0,1,42.46,14v14.2H35.91a2.24,2.24,0,1,0,0,1.41h6.55V43.75a2.59,2.59,0,0,1-.92,1.64,2,2,0,0,1-1.67.12L12.88,30l-.05,0A1.53,1.53,0,0,1,12,29ZM33.78,30a1.19,1.19,0,0,1,0-2.38,1.19,1.19,0,0,1,0,2.38Z" transform="translate(-10.23 -10.31)"/><path d="M16,28.85a1.88,1.88,0,0,0,1,1.65L38.3,42.79a1.88,1.88,0,0,0,1.91,0,1.9,1.9,0,0,0,.95-1.65V32.08H37.68l-2.14,2.14H30.61a1.42,1.42,0,1,0,0,.7h5.23L38,32.78h2.48v8.36a1.2,1.2,0,0,1-1.8,1L17.28,29.89a1.18,1.18,0,0,1-.55-.69h9.41a2.07,2.07,0,1,0,0-.7H16.73a1.21,1.21,0,0,1,.55-.69L38.65,15.52a1.22,1.22,0,0,1,1.2,0,1.19,1.19,0,0,1,.6,1V25.3H38l-2.3-2.48h-5a1.4,1.4,0,0,0-1.37-1.09,1.42,1.42,0,1,0,0,2.83,1.41,1.41,0,0,0,1.36-1h4.74L37.64,26h3.52V16.56a1.91,1.91,0,0,0-2.86-1.65L16.93,27.2A1.88,1.88,0,0,0,16,28.85Zm14-5.7a.71.71,0,1,1-.71-.72A.71.71,0,0,1,30,23.15Zm-3.14,5.7a1.37,1.37,0,1,1,1.37,1.37A1.36,1.36,0,0,1,26.81,28.85ZM30,34.56a.71.71,0,1,1-.71-.72A.71.71,0,0,1,30,34.56Z" transform="translate(-10.23 -10.31)"/></g><g><g><path d="M52.43,30.21a11.82,11.82,0,0,0,6,1.5c2.11,0,3.47-.64,3.47-1.78,0-1.39-1.33-1.94-3.86-2.5-2.8-.72-6.46-2-6.46-6.05S55,16.25,58.4,16.25A13.54,13.54,0,0,1,65.45,18L64,21.19a10.45,10.45,0,0,0-5.61-1.47c-1.63,0-3.11.41-3.11,1.66,0,1.58,2.25,1.92,3.45,2.31,4.6,1.24,6.88,2.8,6.88,6.24,0,4.53-4.22,5.25-7.22,5.25A15.09,15.09,0,0,1,51,33.37Z" transform="translate(-10.23 -10.31)"/><path d="M73.17,30.07,76,20.85h3.75l2.8,9.22,2.8-9.22h3.75L84.42,34.73H80.64l-2.8-8.3-2.78,8.3H71.29L66.62,20.85h3.75Z" transform="translate(-10.23 -10.31)"/><path d="M102.44,33.9a14.12,14.12,0,0,1-6.25,1.28c-3,0-6.11-1.56-6.11-4.94v-.17c0-2.72,2.45-4.25,6.75-4.36l2-.05v-.53c0-1-1.11-1.31-2.83-1.31a10.64,10.64,0,0,0-4.2.87L90.61,21.8a11.38,11.38,0,0,1,5.66-1.39c3.5,0,6.17,1.36,6.17,5.27Zm-3.61-5.44-2,0c-2,0-3.14.58-3.14,1.58v.17c0,1.08,1.17,1.52,2.58,1.52a9.14,9.14,0,0,0,2.56-.3Z" transform="translate(-10.23 -10.31)"/><path d="M105.94,21.69a12.39,12.39,0,0,1,5.63-1.28c4,0,6.75,2.44,6.75,7.22V28c0,4.94-2.89,7.22-6.75,7.22a5.54,5.54,0,0,1-2-.34v6.83h-3.61Zm8.74,5.94c0-3.11-1.19-3.81-3.25-3.81a4,4,0,0,0-1.88.37V31.4a3.47,3.47,0,0,0,1.74.36c2,0,3.39-.61,3.39-3.8Z" transform="translate(-10.23 -10.31)"/><path d="M121.32,21.69A12.39,12.39,0,0,1,127,20.41c4,0,6.75,2.44,6.75,7.22V28c0,4.94-2.89,7.22-6.75,7.22a5.54,5.54,0,0,1-2-.34v6.83h-3.61Zm8.74,5.94c0-3.11-1.19-3.81-3.25-3.81a4,4,0,0,0-1.88.37V31.4a3.49,3.49,0,0,0,1.75.36c2,0,3.38-.61,3.38-3.8Z" transform="translate(-10.23 -10.31)"/></g><g><path d="M51,38h3v.67H52.86v2.82h-.73V38.7H51Z" transform="translate(-10.23 -10.31)"/><path d="M57.33,40.43H55.65v0c0,.25.25.45.62.45a1.84,1.84,0,0,0,.86-.22l.21.61a2,2,0,0,1-1.07.27,1.2,1.2,0,0,1-1.33-1.36v-.07c0-1,.48-1.39,1.19-1.39s1.2.4,1.2,1.39Zm-1.68-.51h1v0a.45.45,0,0,0-.48-.48.45.45,0,0,0-.48.48Z" transform="translate(-10.23 -10.31)"/><path d="M58.42,40.14a1.21,1.21,0,0,1,1.31-1.39,1.84,1.84,0,0,1,1,.26l-.25.62a1.31,1.31,0,0,0-.72-.22c-.36,0-.61.17-.61.73v0c0,.55.25.73.61.73a1.39,1.39,0,0,0,.72-.22l.25.61a1.76,1.76,0,0,1-1,.27,1.21,1.21,0,0,1-1.31-1.39Z" transform="translate(-10.23 -10.31)"/><path d="M61.79,37.76h.7v1a4.07,4.07,0,0,1,.5,0c.68,0,1.19.44,1.19,1.39v1.38h-.69V40.09c0-.52-.22-.68-.56-.68a1.18,1.18,0,0,0-.44.06v2.05h-.7Z" transform="translate(-10.23 -10.31)"/><path d="M65.41,39a2.81,2.81,0,0,1,1.2-.24c.68,0,1.19.44,1.19,1.39v1.38h-.69V40.09c0-.52-.22-.68-.56-.68a1.18,1.18,0,0,0-.44.06v2.05h-.7Z" transform="translate(-10.23 -10.31)"/><path d="M68.94,40.14c0-1,.52-1.39,1.2-1.39s1.19.4,1.19,1.39v0c0,1-.52,1.39-1.19,1.39s-1.2-.41-1.2-1.39Zm1.69,0c0-.57-.18-.73-.49-.73s-.5.16-.5.73v0c0,.57.18.73.5.73s.49-.16.49-.73Z" transform="translate(-10.23 -10.31)"/><path d="M72.56,37.76h.7v2.79c0,.27.14.36.34.36A.66.66,0,0,0,74,40.8l.21.61a1.26,1.26,0,0,1-.67.16c-.53,0-.93-.27-.93-1Z" transform="translate(-10.23 -10.31)"/><path d="M75.05,40.14c0-1,.52-1.39,1.2-1.39s1.19.4,1.19,1.39v0c0,1-.52,1.39-1.19,1.39s-1.2-.41-1.2-1.39Zm1.69,0c0-.57-.18-.73-.49-.73s-.5.16-.5.73v0c0,.57.18.73.5.73s.49-.16.49-.73Z" transform="translate(-10.23 -10.31)"/><path d="M81,41.68a1.12,1.12,0,0,1-1.24,1.18,2.21,2.21,0,0,1-1.1-.26l.21-.61a1.83,1.83,0,0,0,.89.21.48.48,0,0,0,.54-.52v-.16a1,1,0,0,1-.44.08c-.72,0-1.25-.47-1.25-1.42v0a1.24,1.24,0,0,1,1.26-1.39A2.33,2.33,0,0,1,81,39Zm-1.69-1.5c0,.63.26.76.66.76a.57.57,0,0,0,.33-.08V39.48a.65.65,0,0,0-.33-.07c-.4,0-.66.13-.66.73Z" transform="translate(-10.23 -10.31)"/><path d="M82.66,37.71a.42.42,0,1,1-.41.42A.42.42,0,0,1,82.66,37.71Zm-.34,1.12H83v2.69h-.69Z" transform="translate(-10.23 -10.31)"/><path d="M86.65,40.43H85v0c0,.25.24.45.61.45a1.84,1.84,0,0,0,.86-.22l.21.61a2,2,0,0,1-1.07.27,1.2,1.2,0,0,1-1.33-1.36v-.07c0-1,.48-1.39,1.2-1.39s1.19.4,1.19,1.39ZM85,39.92h1v0a.48.48,0,1,0-1,0Z" transform="translate(-10.23 -10.31)"/><path d="M88,40.69a1.91,1.91,0,0,0,.89.22c.21,0,.49,0,.49-.18s-.25-.22-.5-.26c-.42-.07-1-.2-1-.86s.59-.86,1.15-.86A2.1,2.1,0,0,1,90,39l-.21.62a1.53,1.53,0,0,0-.83-.22c-.23,0-.44.05-.44.17s.28.17.43.2c.77.13,1.1.47,1.1,1,0,.71-.72.81-1.2.81a2.25,2.25,0,0,1-1.1-.27Z" transform="translate(-10.23 -10.31)"/><path d="M93.12,38h.72v2.82H95.4v.67H93.12Z" transform="translate(-10.23 -10.31)"/><path d="M96.44,38h.72v2.82h1.56v.67H96.44Z" transform="translate(-10.23 -10.31)"/><path d="M100.38,39.89c0,.77.36,1,.91,1a1.45,1.45,0,0,0,.88-.29l.27.62a2,2,0,0,1-1.15.34,1.5,1.5,0,0,1-1.63-1.71v-.23a1.5,1.5,0,0,1,1.63-1.72,2.06,2.06,0,0,1,1.15.34l-.27.62a1.74,1.74,0,0,0-.88-.29c-.55,0-.91.28-.91,1Z" transform="translate(-10.23 -10.31)"/></g></g></g></svg></a>
+  <nav aria-label="Main">
+    <button class="menu-button" type="button" popovertarget="menu-links" aria-controls="menu-links" aria-label="Menu"><svg viewBox="0 0 28 28" aria-hidden="true"><path class="bars" d="M3 7H25M3 14H25M3 21H25"/><path class="cross" d="M5 5 23 23M23 5 5 23"/></svg></button> <!-- phones only -->
+    <ul id="menu-links" popover>
+      <li><a href="https://swapp.solutions/Case_Studies.html">Case Studies</a></li>
+      <li><a href="index.html">News</a></li>
+      <li><a href="https://swapp.solutions/FAQs.html">FAQs</a></li>
+      <li><a href="https://swapp.solutions/index.html#contact">Contact Us</a></li>
+    </ul>
+  </nav>
+  <a class="portal" href="https://swapptech-client-portal.hbportal.co/app/">Client Portal</a>
+</header>
 
-    
-
-    <nav class="navbar navbar-expand beta-menu navbar-dropdown align-items-center navbar-fixed-top navbar-toggleable-sm bg-color transparent">
-        <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </button>
-        <div class="menu-logo">
-            <div class="navbar-brand">
-                <span class="navbar-logo">
-                    <a href="https://www.swapp.solutions/">
-                        <img src="assets/images/swapp-tech-llc-logo-2-96x105.png" alt="Swapp Technologies LLC" style="height: 3rem;">
-                    </a>
-                </span>
-                <span class="mbr-regular navbar-caption-wrap"><a class="navbar-caption text-black text-primary display-5" href="https://www.swapp.solutions/">Swapp Technologies LLC</a></span>
-            </div>
-        </div>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav nav-dropdown" data-app-modern-menu="true"><li class="nav-item">
-                    <a class="nav-link link text-black text-primary display-4" href="https://www.swapp.solutions/">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link link text-black text-primary display-4" href="https://www.swapp.solutions/Case_Studies.html" aria-expanded="false">Case Studies</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link link text-black text-primary display-4" href="index.html">News</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link link text-black text-primary display-4" href="https://www.swapp.solutions/FAQs.html">FAQs</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link link text-black text-primary display-4" href="https://www.swapp.solutions/#form001-2l">Contact&nbsp; Us</a>
-                </li></ul>
-            <div class="navbar-buttons mbr-section-btn"><a class="btn btn-sm btn-black display-4" href="https://swapptech-client-portal.hbportal.co/app/">Access <br>Client Portal</a></div>
-        </div>
-    </nav>
-</section>
-
-<main class="blog-main" id="content005-y">
-    <p class="blog-back"><a href="index.html">&larr; All articles</a></p>
-    
-        <article class="post-card">
+<main id="top">
+  <p class="back"><a href="index.html">All articles</a></p>
+  <article class="post-card">
           
         <div class="post-header">
           
@@ -420,151 +342,37 @@ jobs:
         </footer>
       
         </article>
-      
 </main>
 
-<section class="extPricingTables cid-sj7HCe8tfG" id="extPricingTables9-77">
-    <div class="container-fluid">
-        <h2 class="mbr-fonts-style mbr-section-title align-center mbr-light display-2"><strong>Work</strong> on a <strong>Solution</strong> with <strong>Swapp</strong></h2>
-        <h3 class="mbr-fonts-style mbr-section-subtitle align-center mbr-light pt-2 display-7">You can contact us in multiple ways!</h3>
-            <br>
-
-<section class="footer2 cid-sj7HMOEcs1" id="footer003-78">
-
-    
-
-    
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 col-lg-4 col-md-12 align-left">
-                <div class="navbar-brand">
-                    <span class="navbar-logo">
-                        <img src="assets/images/swapp-tech-llc-logo.svg" alt="Swapp Technologies LLC">
-                    </span>
-                    
-
-                </div>
-            </div>
-            <div class="col-12 col-lg-2 col-md-6 align-left">
-                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="https://www.swapp.solutions/FAQs.html" class="text-primary">Frequently Asked Questions</a></h5>
-                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="https://www.swapp.solutions/#form001-2l" class="text-primary">Contact Us</a></h5>
-                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="index.html" class="text-primary">Blog</a></h5>
-                <h5 class="mbr-fonts-style items mbr-semibold pb-2 display-4"><a href="https://www.swapp.solutions/Case_Studies.html" class="text-primary">Case Studies</a></h5>
-                
-            </div>
-
-            
-            <div class="col-12 col-lg-4 col-md-12">
-                <h5 class="mbr-fonts-style align-left form-title mbr-semibold pb-4 display-4">Sign up for our Newsletter</h5>
-                <form action="" name="Form Name" method="POST" class="mbr-form form-with-styler">
-                    <div class="form-row">
-                        <div hidden="hidden" data-form-alert="" class="alert alert-success col-12">Thanks for filling
-                            out
-                            the form!</div>
-                        <div hidden="hidden" data-form-alert-danger="" class="alert alert-danger col-12">Oops...! some
-                            problem!</div>
-                    </div>
-                    <div class="dragArea form-row">
-                        <div class="col form-group" data-for="email">
-                            <input type="email" name="email" placeholder="Email" data-form-field="email" class="form-control display-7" required="required" value="" id="email-footer003-78">
-                        </div>
-                        <div class="col-auto"><a type="submit" class="btn btn-success display-7"><span class="mobi-mbri mobi-mbri-right mbr-iconfont mbr-iconfont-btn"></span></a></div>
-                    </div>
-                <span class="gdpr-block">
-<label>
-<span class="textGDPR display-7" style="color: #a7a7a7"><input type="checkbox" name="gdpr" id="gdpr-footer003-78" required="">By continuing you agree to our <a style="color: #149dcc; text-decoration: none;" href="https://www.swapp.solutions/terms.html">Terms of Service</a> and <a style="color: #149dcc; text-decoration: none;" href="https://www.swapp.solutions/policy.html">Privacy Policy</a>.</span>
-</label>
-</span></form>
-
-            </div>
-        </div>
-    </div>
+<!-- ========== PRODUCT LINKS ==========
+     Shows only on a product's story. assets/blog/looks.js has each product's links. -->
+<section class="product" hidden>
+  <h2></h2>
+  <p></p>
 </section>
 
-<section class="social1 cid-sj7HNvmO6g" id="footer001-79">
-
-    
-    
-    <div class="container-fluid">
-        <div class="row justify-content-center">
-            <div class="col-md-12 col-lg-7 px-4 align-right">
-                <div class="social-list">
-                    <div class="soc-item">
-                        <a href="https://www.instagram.com/swapp_tech_llc/" target="_blank">
-                            <span class="mbr-iconfont mbr-iconfont-social socicon-instagram socicon" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
-                        </a>
-                    </div>
-                    <div class="soc-item">
-                        <a href="https://www.linkedin.com/company/swapp-technologies-llc/" target="_blank">
-                            <span class="mbr-iconfont mbr-iconfont-social fa-linkedin-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
-                        </a>
-                    </div>
-                    <div class="soc-item">
-                        <a href="https://www.facebook.com/swappTech/" target="_blank">
-                            <span class="mbr-iconfont mbr-iconfont-social fa-facebook-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
-                        </a>
-                    </div>
-                    <div class="soc-item">
-                        <a href="https://twitter.com/SwappTechLLC" target="_blank">
-                            <span class="mbr-iconfont mbr-iconfont-social fa-twitter-square fa" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
-                        </a>
-                    </div>
-                    <div class="soc-item">
-                        <a href="mailto:sales@swapp.solutions?subject=Hi%20Swapp%20Tech!%F0%9F%91%8B%20%20I%20was%20checking%20out%20your%20website...&body=Hi%20Swapp%20Tech!%20I%20didn%27t%20complete%20changing%20the%20prefilled%20message%20yet%20lol...%F0%9F%98%85">
-                            <span class="mbr-iconfont mbr-iconfont-social li_paperplane" style="color: rgb(87, 70, 139); fill: rgb(87, 70, 139);"></span>
-                        </a>
-                    </div>
-
-                    
-
-                    
-
-                    
-                </div>
-            </div>
-            
-            
-        </div>
-    </div>
+<!-- ========== CONTACT ========== -->
+<section class="contact">
+  <h2>Work on a solution with Swapp</h2>
+  <p><a href="mailto:hello@swapp.solutions">hello@swapp.solutions</a></p>
 </section>
 
-<section class="footer2 cid-sfJiYNeXAL" once="footers" id="footer002-u">
+<!-- ========== FOOTER: the same as on swapp.solutions ========== -->
+<footer class="footer">
+  <nav aria-label="Social and legal">
+    <a href="https://www.instagram.com/swapp_tech_llc/">Instagram</a>
+    <a href="https://www.linkedin.com/company/swapp-technologies-llc/">LinkedIn</a>
+    <a href="https://www.facebook.com/swappTech/">Facebook</a>
+    <a href="https://twitter.com/SwappTechLLC">X</a>
+    <a href="rss.xml">RSS</a>
+    <a href="https://swapp.solutions/terms.html">Terms</a>
+    <a href="https://swapp.solutions/policy.html">Privacy</a>
+  </nav>
+  <p>© 2026 Swapp Technologies LLC. All rights reserved.</p>
+</footer>
 
-    
+<!-- ========== BACK TO TOP: the dot and line arrow ========== -->
+<a class="to-top" href="#page" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="96 118 484 234" fill="none" stroke-width="11" aria-hidden="true" focusable="false"><g stroke="#0d1a22" fill="#0d1a22"><path fill="none" d="M126,320 338,149 550,320"/><circle cx="126" cy="320" r="15"/><circle cx="338" cy="149" r="15"/><circle cx="550" cy="320" r="15"/></g><g stroke="#0b6596" fill="#0b6596"><path fill="none" d="M221,320 338,229 455,320"/><circle cx="221" cy="320" r="15"/><circle cx="338" cy="229" r="15"/><circle cx="455" cy="320" r="15"/></g></svg></a>
 
-    
-
-    <div class="container">
-        <div class="media-container-row align-center">
-            <div class="col-12">
-                <p class="mbr-text mbr-regular mb-0 mbr-fonts-style display-4">
-                    © Copyright 2026 Swapp Technologies LLC - All Rights Reserved
-                </p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-<script src="assets/web/assets/jquery/jquery.min.js"></script>
-  <script src="assets/popper/popper.min.js"></script>
-  <script src="assets/tether/tether.min.js"></script>
-  <script src="assets/bootstrap/js/bootstrap.min.js"></script>
-  <script src="assets/web/assets/cookies-alert-plugin/cookies-alert-core.js"></script>
-  <script src="assets/web/assets/cookies-alert-plugin/cookies-alert-script.js"></script>
-  <script src="assets/smoothscroll/smooth-scroll.js"></script>
-  <script src="assets/dropdown/js/nav-dropdown.js"></script>
-  <script src="assets/dropdown/js/navbar-dropdown.js"></script>
-  <script src="assets/touchswipe/jquery.touch-swipe.min.js"></script>
-  <script src="assets/parallax/jarallax.min.js"></script>
-  <script src="assets/playervimeo/vimeo_player.js"></script>
-  <script src="assets/sociallikes/social-likes.js"></script>
-  <script src="assets/theme/js/script.js"></script>
-  
-  
-  
-<input name="cookieData" type="hidden" data-cookie-cookiesAlertType='false' data-cookie-customDialogSelector='null' data-cookie-colorText='#424a4d' data-cookie-colorBg='rgb(234, 239, 241)' data-cookie-opacityOverlay='80' data-cookie-bgOpacity='undefined' data-cookie-textButton='Agree' data-cookie-rejectText='REJECT' data-cookie-colorButton='' data-cookie-rejectColor='' data-cookie-colorLink='#424a4d' data-cookie-underlineLink='true' data-cookie-text="We use cookies to give you the best experience. Read our <a href='https://www.swapp.solutions/policy.html'>cookie policy</a>.">
-   <div id="scrollToTop" class="scrollToTop mbr-arrow-up"><a href="#" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="96 118 484 234" fill="none" stroke-width="11" aria-hidden="true" focusable="false"><g stroke="#3b4687" fill="#3b4687"><path fill="none" d="M126,320 338,149 550,320"/><circle cx="126" cy="320" r="15"/><circle cx="338" cy="149" r="15"/><circle cx="550" cy="320" r="15"/></g><g stroke="#3f86ab" fill="#3f86ab"><path fill="none" d="M221,320 338,229 455,320"/><circle cx="221" cy="320" r="15"/><circle cx="338" cy="229" r="15"/><circle cx="455" cy="320" r="15"/></g></svg></a></div>
-  
 </body>
 </html>

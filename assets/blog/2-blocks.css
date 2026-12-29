@@ -1,0 +1,183 @@
+/* THE BLOCKS, in the order they appear on the page. */
+*, ::before, ::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: #0d1a22; font: 19px/1.6 var(--body); overflow-x: clip; }
+img, svg { max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 4px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.menu, .top, .articles, .post-header, .back, .contact { padding-inline: max(20px, 4vw); }
+.skip { position: absolute; z-index: 9; top: 0; left: -999px; padding: 12px 20px; background: #fff; color: #0d1a22; }
+.skip:focus { left: 0; }
+
+/* ---------- Menu ---------- */
+.menu { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 32px; padding-block: 20px; color: var(--ink); font-size: 18px; font-weight: 600; line-height: 1.5; }
+.menu .logo { margin-right: auto; }
+.swapp-logo { display: block; width: 168px; height: auto; }
+.menu { anchor-name: --menu; }
+.menu nav ul { position: static; display: flex; gap: 28px; width: auto; height: auto; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; list-style: none; }
+.menu-button { display: none; }
+.menu nav a, .menu .portal { padding-block: 10px; text-decoration: none; }
+.menu nav a:hover, .menu .portal:hover, .menu [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; }
+.menu .portal { padding: 8px 16px; border: 2px solid; }
+
+/* The phone menu: the button opens the list below the bar. The list is a popover, so Escape and a tap outside
+   close it, and it works without a script. The button shows up in "Tablets and phones" below. */
+.menu nav ul:popover-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; position: absolute; inset: 76px 0 auto; inset-block-start: anchor(--menu bottom, 76px); width: auto; margin: 0; padding: 8px max(20px, 4vw) 16px; border: 0; background: var(--ink); color: var(--ground); font: 700 24px/1.3 var(--body); }
+.menu nav ul:popover-open a { display: block; padding-block: 14px; }
+.menu nav ul:popover-open li + li { border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+.menu-button svg { display: block; width: 28px; fill: none; stroke: currentColor; stroke-width: 3; }
+.menu-button .cross, .menu:has(ul:popover-open) .bars { display: none; }
+.menu:has(ul:popover-open) .cross { display: inline; }
+
+/* ---------- The color at the top, with Swapp's triangle ----------
+   The shadow carries the color up behind the menu. */
+.top, .post-header { position: relative; isolation: isolate; background: var(--ground); color: var(--ink); box-shadow: 0 -240px 0 var(--ground); }
+.top::before, .post-header::before { content: ""; position: absolute; z-index: -1; top: -150px; right: 0; bottom: 0; }
+.top::before { width: 46vw; background: url(triangle.svg) right center / 100% auto no-repeat; }
+.post-header::before { width: 32vw; background: var(--tri); clip-path: polygon(0 50%, 100% -6%, 100% 106%); }
+.top h1, .post-header h1 { font-family: var(--head); font-weight: var(--weight); font-stretch: var(--wide); letter-spacing: var(--tight); }
+
+/* ---------- Post list: top ---------- */
+.top { display: grid; justify-items: start; gap: 22px; padding-block: clamp(40px, 6vw, 88px) clamp(56px, 7vw, 104px); }
+.top h1 { max-width: 7em; font-size: clamp(46px, 7.4vw, 120px); line-height: .95; }
+.top p { font-size: 23px; line-height: 1.4; }
+.search { width: min(100%, 460px); margin-top: 10px; font-weight: 600; }
+.search span { display: block; margin-bottom: 6px; }
+.search input { width: 100%; height: 54px; padding: 0 16px; border: 2px solid #0d1a22; border-radius: 0; background: #fff; color: #0d1a22; font: 500 19px var(--body); }
+
+/* ---------- Post list: articles ---------- */
+.articles { padding-block: clamp(28px, 4vw, 56px) clamp(64px, 8vw, 120px); }
+.tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.tags:empty { display: none; }
+.tags button { min-height: 44px; padding: 0 18px; border: 2px solid #0d1a22; background: #fff; color: #0d1a22; font: 600 17px var(--body); cursor: pointer; }
+.tags button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tags button[aria-pressed="true"] { background: #0d1a22; color: #fff; }
+#list { margin: 0; padding: 0; list-style: none; }
+#list li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 7fr) minmax(0, 5fr); gap: 10px clamp(18px, 3vw, 48px); align-items: start; padding-block: clamp(28px, 3.4vw, 48px); border-bottom: 2px solid #0d1a22; }
+#list li[hidden] { display: none; }
+#list li::before { content: ""; width: 30px; height: 36px; margin-top: .2em; background: var(--mark); clip-path: polygon(0 0, 100% 50%, 0 100%); transition: translate .2s; }
+#list li:hover::before { translate: 8px 0; }
+#list h2 { font-weight: 800; font-stretch: 112%; font-size: clamp(27px, 2.9vw, 44px); line-height: 1.08; letter-spacing: -.03em; }
+#list h2 a { text-decoration: none; }
+#list h2 a::after { content: ""; position: absolute; inset: 0; } /* the whole row is the link */
+#list li:hover h2 a { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+#list .excerpt { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+#list .about { margin-top: 14px; color: var(--quiet); font-size: 17px; }
+.none { padding-block: 40px; font-size: 23px; }
+.none:empty { display: none; }
+
+/* ---------- Article: top. StaticGhost writes everything inside .post-card ---------- */
+.back { position: relative; z-index: 1; padding-block: 12px 0; color: var(--ink); font-weight: 600; }
+.back a { display: inline-flex; align-items: center; gap: 12px; padding-block: 8px; text-decoration: none; }
+.back a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.back a::before { content: ""; width: 12px; height: 16px; background: currentColor; clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+.post-header { padding-block: clamp(20px, 3vw, 44px) clamp(48px, 6vw, 88px); }
+.post-header h1 { max-width: min(15em, 64vw); font-size: calc(clamp(34px, 5vw, 78px) * var(--scale)); line-height: 1.02; }
+.post-meta { margin-top: 26px; font-size: 19px; font-weight: 500; }
+.post-meta span { white-space: nowrap; }
+/* The article's main picture sits half on the color, half on the white */
+.post-feature-image { max-width: 1080px; margin: clamp(32px, 4vw, 56px) auto calc(-1 * clamp(110px, 16vw, 250px)) !important; }
+.post-header:has(.post-feature-image) { margin-bottom: clamp(84px, 12.5vw, 200px); }
+
+/* ---------- Article: words ---------- */
+.post-body > *, .static-suite-footer, .giscus-comments { max-width: 700px; margin-inline: auto; }
+.post-body { padding: clamp(40px, 5vw, 72px) 20px 0; overflow-wrap: break-word; }
+.post-body a { color: var(--link); }
+.post-body p, .post-body ul, .post-body ol { margin-block: 0 1.35em; }
+.post-body ul, .post-body ol { padding-left: 1.4em; }
+.post-body li { margin-bottom: .55em; }
+.post-body li::marker { color: var(--link); font-weight: 700; }
+.post-body h2, .post-body h3, .post-body h4 { font-weight: 800; scroll-margin-top: 24px; }
+.post-body h2 { margin-block: 2em .6em; font-size: clamp(28px, 3vw, 38px); font-stretch: 112%; line-height: 1.1; letter-spacing: -.03em; }
+.post-body h3 { margin-block: 1.7em .5em; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+.post-body hr { height: 2px; margin-block: 3em; border: 0; background: #0d1a22; }
+.post-body hr:has(+ h2) { display: none; } /* the heading already starts a new part */
+.post-body blockquote { margin-block: 1.8em; padding: 24px 28px; background: var(--pale); font-size: 22px; line-height: 1.45; }
+.post-body blockquote > :last-child { margin-bottom: 0; }
+/* Pictures and code may be wider than the words */
+.post-body > figure, .post-body > pre { max-width: 960px; margin-block: 2.2em; }
+.post-body img, .post-body video, .post-body iframe { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.post-body iframe { aspect-ratio: 16 / 9; width: 100%; border: 0; }
+.post-body figcaption { margin-top: 12px; color: var(--quiet); font-size: 17px; }
+.post-body figcaption p { margin: 0; }
+.post-body code { padding: .1em .3em; background: var(--pale); font: .88em/1.5 Consolas, Menlo, "Liberation Mono", monospace; }
+.post-body pre { max-height: 34rem; margin: 0; padding: 22px 26px; overflow: auto; background: #0d1a22; color: #fff; font-size: 16px; line-height: 1.6; tab-size: 2; }
+.post-body pre code { padding: 0; background: none; font-size: inherit; line-height: inherit; }
+.post-body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 17px; }
+.post-body th, .post-body td { padding: 10px 14px 10px 0; border-bottom: 1px solid #b9c4ca; text-align: left; vertical-align: top; }
+
+/* StaticGhost writes its own colors, for a dark page, into these two. */
+.ftc-affiliate-disclosure { max-width: 700px; margin-bottom: 28px !important; padding: 14px 18px !important; border: 0 !important; border-radius: 0 !important; background: #fff !important; color: #0d1a22 !important; font: 17px/1.5 var(--body) !important; }
+.static-suite-footer { margin-top: 72px !important; padding: 24px 20px 72px !important; border-top: 2px solid #0d1a22 !important; color: var(--quiet) !important; font: 16px/1.7 var(--body) !important; }
+.static-suite-footer a { color: var(--link) !important; text-decoration: underline !important; text-decoration-thickness: 1px !important; }
+.static-suite-footer span { color: var(--quiet) !important; }
+
+/* ---------- Product links: only on a product's story, in its colors ---------- */
+.product { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; padding: clamp(40px, 5vw, 72px) max(20px, 4vw); background: var(--deep); color: var(--deep-ink); }
+.product[hidden] { display: none; }
+.product h2 { font-family: var(--head); font-weight: var(--weight); font-stretch: var(--wide); font-size: clamp(34px, 4.2vw, 62px); line-height: 1; letter-spacing: var(--tight); }
+.product p { display: flex; flex-wrap: wrap; gap: 8px 32px; font-size: 21px; font-weight: 700; }
+.product a { padding-block: 8px; }
+
+/* ---------- Contact ---------- */
+.contact { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px 48px; padding-block: clamp(56px, 7vw, 104px); background: #0d1a22; color: #fff; }
+.contact { overflow-wrap: anywhere; } /* the address may break on small phones with large text */
+.contact h2 { max-width: 11em; font-weight: 800; font-stretch: 112%; font-size: clamp(38px, 5.6vw, 84px); line-height: 1; letter-spacing: -.035em; }
+.contact p { font-size: clamp(21px, 2.3vw, 32px); font-weight: 700; }
+
+/* ---------- Footer ---------- */
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 28px max(112px, 4vw) 28px max(20px, 4vw); background: #4abbe0; color: #0d1a22; font-size: 17px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+
+/* ---------- Back to top: appears after the first screen ---------- */
+.to-top { position: fixed; z-index: 5; right: 20px; bottom: 20px; display: grid; place-items: center; width: 68px; height: 52px; border: 2px solid #0d1a22; background: #fff; }
+.to-top:hover { background: #4abbe0; }
+.to-top svg { width: 46px; stroke-width: 15; }
+@supports (animation-timeline: scroll()) {
+  .to-top { animation: show-top linear both; animation-timeline: scroll(root); animation-range: 60vh 90vh; }
+  @keyframes show-top { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 1000px) {
+  .menu { gap: 4px 18px; padding-block: 14px 6px; font-size: 17px; }
+  .menu nav { order: 3; width: 100%; }
+  #list li { grid-template-columns: 24px minmax(0, 1fr); }
+  #list li::before { width: 22px; height: 27px; }
+  #list .excerpt { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .menu nav ul { justify-content: space-between; gap: 8px; } /* only seen in browsers too old for the menu button */
+  .swapp-logo { width: clamp(100px, 34vw, 136px); }
+  /* The triangle moves to the lower corner, clear of the words */
+  .top { padding-bottom: 190px; }
+  .top::before { top: auto; left: 22vw; width: auto; height: 170px; }
+  .top p { font-size: 20px; }
+  .post-header { padding-bottom: 120px; }
+  .post-header h1 { max-width: none; }
+  .post-header::before { top: auto; width: 46vw; height: 110px; clip-path: polygon(0 50%, 100% 0, 100% 100%); }
+  .post-header:has(.post-feature-image)::before { bottom: 0; }
+  .post-header:has(.post-feature-image) { padding-bottom: 32px; }
+  .post-body pre { margin-inline: -20px; padding: 18px 20px; font-size: 14px; }
+  .footer { padding: 28px 20px 92px; } /* room for the back to top arrow */
+}
+@supports selector(:popover-open) {
+  @media (max-width: 640px) {
+    .menu { flex-wrap: nowrap; gap: 10px; padding-block: 14px; reading-flow: flex-visual; }
+    .menu nav { width: auto; margin-right: -10px; }
+    .menu nav ul:not(:popover-open) { display: none; }
+    .menu-button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+    /* When space runs out (small phones, large text), the logo shrinks first, then "Client Portal" goes on two lines */
+    .menu .logo { flex-shrink: 1000; min-width: 96px; }
+    .menu nav { flex: none; }
+    .menu .portal { padding-inline: clamp(10px, 3.6vw, 16px); line-height: 1.25; text-align: center; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #list li::before { transition: none; }
+}

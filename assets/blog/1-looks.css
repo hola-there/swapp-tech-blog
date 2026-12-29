@@ -1,0 +1,42 @@
+/* THE LOOKS. Same names and values as css/1-looks.css on swapp.solutions.
+   --ground / --ink       the color at the top of the page and its words
+   --deep / --deep-ink    the second color (the triangle, the contact block) and its words
+   --tri / --mark         the triangle at the top, and the arrow in the post list
+   --head                 the headline font at the top of the page
+   Articles themselves are always dark text on white, in Archivo.
+   To add a look: copy a block here, then add its Ghost tag to looks.js. */
+
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Lilita One"; src: url(fonts/lilita-one.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+
+/* Swapp */
+:root, [data-look="swapp"] {
+  color-scheme: light;
+  --ground: #4abbe0; --ink: #0d1a22;
+  --deep: #0d1a22;   --deep-ink: #ffffff; --tri: #1f93d1; --mark: #1f93d1;
+  --head: Archivo, "Arial Black", sans-serif; --weight: 800; --wide: 112%; --tight: -.035em; --scale: 1;
+  --body: Archivo, Arial, sans-serif;
+  --link: #0b6596;   /* links and small colored text on white */
+  --quiet: #4a5a64;  /* small gray text on white */
+  --pale: #eaf5fa;   /* code and quotes on white */
+}
+/* StaticGhost */
+[data-look="staticghost"] {
+  --ground: #0c1829; --ink: #ffffff;
+  --deep: #2297c9;   --deep-ink: #06121e; --tri: #2297c9; --mark: #0c1829;
+  --head: Inter, sans-serif; --weight: 800; --wide: 100%; --tight: -.045em; --scale: .96;
+}
+/* Fragile-ish */
+[data-look="fragile-ish"] {
+  --ground: #1c6b5f; --ink: #ffffff;
+  --deep: #ffd25e;   --deep-ink: #2a1d18; --tri: #d23f2a; --mark: #1c6b5f;
+  --head: "Lilita One", "Arial Black", sans-serif; --weight: 400; --wide: 100%; --tight: 0em; --scale: 1.06;
+}
+/* Egalilo: its dark theme, from Egalilo's own design system */
+[data-look="egalilo"] {
+  --ground: #110c08; --ink: #ebe7e2;
+  --deep: #e5ac4c;   --deep-ink: #110c08; --tri: #991b1b; --mark: #be7200;
+  --head: "Instrument Sans", Arial, sans-serif; --weight: 700; --wide: 100%; --tight: -.035em; --scale: 1;
+}

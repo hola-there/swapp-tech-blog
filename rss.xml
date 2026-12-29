@@ -21,12 +21,5 @@
       <pubDate>Tue, 04 Aug 2026 23:39:06 GMT</pubDate>
       <description><![CDATA[Blogging in the modern web era presents a classic developer dilemma: Do you pay $9-$25+ per month to host a dynamic CMS like Ghost, or do you sacrifice the world-class Ghost writing experience for a pure static site generator like Jekyll, Hugo, or Astro? For a long time, the answer was a compromise. But today, we are officially open-sourcing StaticGhost—a desktop suite designed to run Ghost locally via Docker and export your posts to 100% free, SEO-optimized static HTML pages. Here is…]]></description>
     </item>
-    <item>
-      <title><![CDATA[Coming soon]]></title>
-      <link>https://blog.swapp.solutions/coming-soon.html</link>
-      <guid isPermaLink="true">https://blog.swapp.solutions/coming-soon.html</guid>
-      <pubDate>Tue, 04 Aug 2026 17:41:23 GMT</pubDate>
-      <description><![CDATA[This is Swapp Tech Blog, a brand new site by Ola Bamisaiye that's just getting started. Things will be up and running here shortly, but you can subscribe in the meantime if you'd like to stay up to date and receive emails when new content is published!]]></description>
-    </item>
   </channel>
 </rss>
