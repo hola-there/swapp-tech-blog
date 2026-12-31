@@ -55,3 +55,9 @@ const fileOf = (address) => address.split("/").pop().replace(/\.html$/, "");
     block.hidden = false;
   });
 }
+
+/* "Questions or ideas? Email us." goes straight after the article's words */
+document.addEventListener("DOMContentLoaded", () => {
+  const line = document.querySelector(".ask");
+  if (line) document.querySelector(".post-body")?.after(line);
+});

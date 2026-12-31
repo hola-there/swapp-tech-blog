@@ -109,6 +109,11 @@ a:hover { text-decoration-thickness: 4px; }
 .post-body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 17px; }
 .post-body th, .post-body td { padding: 10px 14px 10px 0; border-bottom: 1px solid #b9c4ca; text-align: left; vertical-align: top; }
 
+/* The line that ends every article */
+.ask { max-width: 740px; margin: 48px auto; padding-inline: 20px; font-size: 23px; font-weight: 700; line-height: 1.4; }
+.ask a { color: var(--link); white-space: nowrap; }
+.ask:has(+ .static-suite-footer) { margin-bottom: 0; }
+
 /* StaticGhost writes its own colors, for a dark page, into these two. */
 .ftc-affiliate-disclosure { max-width: 700px; margin-bottom: 28px !important; padding: 14px 18px !important; border: 0 !important; border-radius: 0 !important; background: #fff !important; color: #0d1a22 !important; font: 17px/1.5 var(--body) !important; }
 .static-suite-footer { margin-top: 72px !important; padding: 24px 20px 72px !important; border-top: 2px solid #0d1a22 !important; color: var(--quiet) !important; font: 16px/1.7 var(--body) !important; }
